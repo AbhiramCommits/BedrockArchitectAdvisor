@@ -1,11 +1,21 @@
+import json
 from decimal import Decimal
 
 import pytest
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
 
+from app.errors import PricingLookupError
+from app.models import Base
 from app.schemas.architecture import ProposedArchitecture
 from app.schemas.pricing import CostConfidence
 from app.services.fake_bedrock import CANNED_ARCHITECTURE
-from app.services.pricing import InMemoryPriceCacheStore, PricingService
+from app.services.pricing import (
+    InMemoryPriceCacheStore,
+    PricingService,
+    SqlAlchemyPriceCacheStore,
+)
+from evals.offline_clients import StubPricingClient
 
 ECS_FILTERS = {"group": "AWS Fargate", "location": "US East (N. Virginia)"}
 
@@ -88,3 +98,72 @@ def test_unknown_dimension_warns_but_keeps_priced_dimensions(pricing_service) ->
     item = cost.line_items[0]
     assert item.monthly_cost_usd == pytest.approx(29.15)
     assert any("widget_hours" in w for w in item.warnings)
+
+
+def test_parse_usd_prices_against_fixture(pricing_responses) -> None:
+    response = {
+        "FormatVersion": "aws_v1",
+        "PriceList": [json.dumps(p) for p in pricing_responses["AmazonRDS"]],
+    }
+    prices = PricingService._parse_usd_prices(response)
+    assert prices == [Decimal("0.3180000000")]
+
+
+def test_parse_usd_prices_ignores_malformed_entries() -> None:
+    response = {
+        "PriceList": [
+            json.dumps({"terms": {"OnDemand": {}}}),
+            "not valid json",
+            json.dumps(
+                {
+                    "terms": {
+                        "OnDemand": {
+                            "SKU": {
+                                "priceDimensions": {
+                                    "PD": {
+                                        "pricePerUnit": {"USD": "0.5"},
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            ),
+        ]
+    }
+    assert PricingService._parse_usd_prices(response) == [Decimal("0.5")]
+
+
+def test_empty_price_list_raises_typed_error() -> None:
+    service = PricingService(
+        client=StubPricingClient({}), store=InMemoryPriceCacheStore(), ttl_seconds=3600
+    )
+    with pytest.raises(PricingLookupError):
+        service.get_unit_price("AmazonECS", ECS_FILTERS)
+
+
+def test_failed_lookup_degrades_to_unpriced_with_warning() -> None:
+    service = PricingService(
+        client=StubPricingClient({}), store=InMemoryPriceCacheStore(), ttl_seconds=3600
+    )
+    cost = service.estimate_monthly_cost(_arch())
+    assert cost.total_monthly_usd is None
+    assert cost.confidence is CostConfidence.LOW
+    assert len(cost.unpriced_components) == 2
+    assert all(any(item.warnings) for item in cost.line_items)
+
+
+def test_sql_price_cache_store_round_trip() -> None:
+    engine = create_engine("sqlite://")
+    Base.metadata.create_all(engine)
+    store = SqlAlchemyPriceCacheStore(sessionmaker(bind=engine, autocommit=False, autoflush=False))
+    assert store.get("AmazonECS", "hash1") is None
+    store.put("AmazonECS", "hash1", Decimal("0.04048"), "USD")
+    cached = store.get("AmazonECS", "hash1")
+    assert cached is not None
+    assert cached.unit_price == Decimal("0.04048")
+    assert cached.currency == "USD"
+    store.put("AmazonECS", "hash1", Decimal("0.05000"), "USD")
+    refreshed = store.get("AmazonECS", "hash1")
+    assert refreshed is not None
+    assert refreshed.unit_price == Decimal("0.05000")

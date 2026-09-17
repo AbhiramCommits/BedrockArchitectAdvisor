@@ -108,3 +108,9 @@ def test_get_bedrock_client_returns_fake_when_flag_set() -> None:
 
     client = get_bedrock_client(Settings(use_fake_bedrock=True))
     assert isinstance(client, FakeBedrockConverseClient)
+
+
+def test_get_bedrock_client_returns_real_client_when_flag_off() -> None:
+    client = get_bedrock_client(Settings(use_fake_bedrock=False))
+    assert isinstance(client, BedrockConverseClient)
+    assert client.model_id == Settings().bedrock_model_id

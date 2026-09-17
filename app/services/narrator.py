@@ -1,10 +1,13 @@
 import json
+import logging
 
 from app.errors import BedrockConverseError
 from app.schemas.architecture import Pillar, ProposedArchitecture
 from app.schemas.pricing import CostEstimate
 from app.schemas.requirements import WorkloadRequirements
 from app.services.bedrock_client import ConverseClient, extract_text, get_bedrock_client
+
+logger = logging.getLogger(__name__)
 
 PILLAR_TITLES: dict[Pillar, str] = {
     Pillar.OPERATIONAL_EXCELLENCE: "Operational Excellence",
@@ -25,6 +28,7 @@ EXECUTIVE_SUMMARY_SYSTEM_PROMPT = (
 )
 
 EXECUTIVE_SUMMARY_MAX_TOKENS = 500
+EXECUTIVE_SUMMARY_WORD_LIMIT = 200
 
 
 def render_technical_writeup(
@@ -157,4 +161,10 @@ def render_executive_summary(
     text = extract_text(result.response)
     if not text:
         raise BedrockConverseError("executive summary generation returned an empty response")
+    word_count = len(text.split())
+    if word_count > EXECUTIVE_SUMMARY_WORD_LIMIT:
+        logger.warning(
+            "executive summary exceeded the word limit",
+            extra={"word_count": word_count, "limit": EXECUTIVE_SUMMARY_WORD_LIMIT},
+        )
     return text

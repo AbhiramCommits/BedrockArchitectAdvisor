@@ -407,7 +407,10 @@ class PricingService:
     def _parse_usd_prices(response: dict[str, Any]) -> list[Decimal]:
         prices: list[Decimal] = []
         for raw in response.get("PriceList") or []:
-            product = json.loads(raw)
+            try:
+                product = json.loads(raw)
+            except json.JSONDecodeError:
+                continue
             on_demand = (product.get("terms") or {}).get("OnDemand") or {}
             for sku_terms in on_demand.values():
                 for dimension in (sku_terms.get("priceDimensions") or {}).values():

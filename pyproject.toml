@@ -21,6 +21,7 @@ dev = [
     "httpx>=0.28.1",
     "pytest>=9.1.1",
     "pytest-asyncio>=1.4.0",
+    "pytest-cov>=7.1.0",
     "ruff>=0.16.8",
 ]
 
@@ -28,6 +29,7 @@ dev = [
 asyncio_mode = "auto"
 testpaths = ["tests"]
 pythonpath = ["."]
+addopts = "--cov=app/services --cov-report=term-missing --cov-fail-under=80"
 
 [tool.ruff]
 line-length = 100

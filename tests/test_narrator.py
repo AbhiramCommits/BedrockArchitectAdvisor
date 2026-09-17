@@ -1,3 +1,6 @@
+import pytest
+
+from app.errors import BedrockConverseError
 from app.schemas.architecture import ProposedArchitecture
 from app.schemas.pricing import ComponentCostLineItem, CostConfidence, CostEstimate
 from app.schemas.requirements import WorkloadRequirements
@@ -73,3 +76,27 @@ def test_executive_summary_uses_one_bedrock_call() -> None:
     assert call["inference_config"]["maxTokens"] == EXECUTIVE_SUMMARY_MAX_TOKENS
     assert "200 words" in call["system"][0]["text"]
     assert "must not mention any AWS service names" in call["system"][0]["text"]
+
+
+def test_executive_summary_prompt_forbids_jargon_and_bullets() -> None:
+    fake = FakeBedrockConverseClient()
+    render_executive_summary(_reqs(), _arch(), _cost(), client=fake)
+    system_text = fake.calls[0]["system"][0]["text"]
+    assert "jargon" in system_text
+    assert "bullet points" in system_text
+    assert "plain English" in system_text
+
+
+def test_executive_summary_word_limit_violation_logs_warning(caplog) -> None:
+    fake = FakeBedrockConverseClient(canned_text=" ".join(["word"] * 220))
+    with caplog.at_level("WARNING", logger="app.services.narrator"):
+        text = render_executive_summary(_reqs(), _arch(), _cost(), client=fake)
+    assert len(text.split()) == 220
+    assert any("word limit" in record.message for record in caplog.records)
+
+
+def test_executive_summary_empty_response_raises() -> None:
+    fake = FakeBedrockConverseClient()
+    fake.set_canned_text("")
+    with pytest.raises(BedrockConverseError):
+        render_executive_summary(_reqs(), _arch(), _cost(), client=fake)

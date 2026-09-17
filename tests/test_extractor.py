@@ -41,3 +41,9 @@ def test_extract_requirements_raises_typed_error_when_tool_refused() -> None:
     fake = FakeBedrockConverseClient(canned_inputs={"WorkloadRequirements": None})
     with pytest.raises(ExtractionError):
         extract_requirements(DESCRIPTION, client=fake)
+
+
+def test_extract_requirements_raises_on_non_dict_tool_input() -> None:
+    fake = FakeBedrockConverseClient(canned_inputs={"WorkloadRequirements": []})
+    with pytest.raises(ExtractionError):
+        extract_requirements(DESCRIPTION, client=fake)
