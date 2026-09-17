@@ -11,6 +11,7 @@ from pydantic import BaseModel
 
 from app.config import Settings, get_settings
 from app.errors import BedrockConverseError, ToolUseNotFoundError
+from app.middleware import get_request_id
 
 logger = logging.getLogger(__name__)
 
@@ -127,6 +128,7 @@ class BedrockConverseClient:
             logger.info(
                 "bedrock converse completed",
                 extra={
+                    "request_id": get_request_id(),
                     "model_id": self.model_id,
                     "input_tokens": result.input_tokens,
                     "output_tokens": result.output_tokens,

@@ -258,8 +258,13 @@ AWS credentials this minimum policy:
 make test     # pytest with --cov=app/services --cov-fail-under=80 (includes PG integration)
 make lint     # ruff check + ruff format --check
 make eval     # offline evaluation harness -> evals/results/report.md
+cdk synth     # offline CDK synthesis (infra/); no AWS account needed
 ```
 
 CI (`.github/workflows/ci.yml`) runs lint, migrations, the full test suite against a
-Postgres 16 service container, the eval harness in fake mode, and a Docker build — with
-no AWS credentials anywhere.
+Postgres 16 service container, the eval harness in fake mode, an offline `cdk synth`, and
+a Docker build — with no AWS credentials anywhere.
+
+See `docs/DEPLOY.md` for the production deployment sequence, `docs/SAMPLE_ENGAGEMENT.md`
+for a worked customer engagement, and `docs/LIMITATIONS.md` for an honest account of what
+this does not do.

@@ -1,7 +1,11 @@
+import logging
+
 from sqlalchemy.orm import Session
 
 from app.config import Settings, get_settings
 from app.errors import AdvisorError
+from app.metrics import REGISTRY
+from app.middleware import get_request_id
 from app.models.advisory import AdvisoryRun, ArchitectureProposal, RunStatus
 from app.schemas.advisory import AdvisoryResultResponse, BudgetStatus
 from app.schemas.architecture import Pillar, ProposedArchitecture
@@ -9,9 +13,12 @@ from app.schemas.pricing import CostEstimate
 from app.schemas.requirements import WorkloadRequirements
 from app.services.architect import propose_architecture
 from app.services.bedrock_client import ConverseClient, MeteredConverseClient
+from app.services.bedrock_cost import estimate_bedrock_cost
 from app.services.extractor import extract_requirements
 from app.services.narrator import render_executive_summary, render_technical_writeup
 from app.services.pricing import PricingService
+
+logger = logging.getLogger(__name__)
 
 
 def assess_budget(
@@ -70,14 +77,46 @@ class AdvisoryService:
             technical_writeup = render_technical_writeup(reqs, arch, cost)
             executive_summary = render_executive_summary(reqs, arch, cost, client=metered)
             budget_status, suggestions = assess_budget(reqs, cost, arch)
-        except AdvisorError:
+        except AdvisorError as exc:
             run.status = RunStatus.FAILED
             db.commit()
+            REGISTRY.record_failure()
+            logger.error(
+                "advisory run failed",
+                extra={
+                    "request_id": get_request_id(),
+                    "run_id": str(run.id),
+                    "error": type(exc).__name__,
+                    "detail": str(exc),
+                },
+            )
             raise
         run.status = RunStatus.COMPLETE
         run.latency_ms = round(metered.total_latency_ms)
         run.input_tokens = metered.total_input_tokens
         run.output_tokens = metered.total_output_tokens
+        bedrock_cost_usd = estimate_bedrock_cost(
+            self._settings.bedrock_model_id,
+            run.input_tokens,
+            run.output_tokens,
+        )
+        REGISTRY.record_run(
+            input_tokens=run.input_tokens,
+            output_tokens=run.output_tokens,
+            bedrock_cost_usd=bedrock_cost_usd,
+        )
+        logger.info(
+            "advisory run completed",
+            extra={
+                "request_id": get_request_id(),
+                "run_id": str(run.id),
+                "model_id": run.model_id,
+                "input_tokens": run.input_tokens,
+                "output_tokens": run.output_tokens,
+                "latency_ms": run.latency_ms,
+                "bedrock_cost_usd": bedrock_cost_usd,
+            },
+        )
         db.add(
             ArchitectureProposal(
                 run_id=run.id,

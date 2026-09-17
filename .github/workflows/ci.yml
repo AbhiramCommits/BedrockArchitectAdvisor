@@ -50,5 +50,10 @@ jobs:
       - name: Eval harness (fake mode)
         run: uv run python -m evals.run_eval --fake --cases evals/reference_cases --out evals/results
 
+      - name: CDK synth (offline, no AWS credentials)
+        run: |
+          npm install -g aws-cdk@latest
+          PATH="$PWD/.venv/bin:$PATH" cdk synth
+
       - name: Docker build
         run: docker build -t bedrock-architect-advisor:ci .
