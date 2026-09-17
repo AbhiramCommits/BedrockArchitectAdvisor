@@ -1,0 +1,277 @@
+{
+  "AmazonEC2": [
+    {
+      "serviceCode": "AmazonEC2",
+      "publicationDate": "2024-01-01T00:00:00Z",
+      "version": "20240101000000",
+      "terms": {
+        "OnDemand": {
+          "M5LARGE.JRTCKXETXF": {
+            "sku": "M5LARGE.JRTCKXETXF",
+            "offerTermCode": "JRTCKXETXF",
+            "priceDimensions": {
+              "M5LARGE.JRTCKXETXF.6YS6EN2CT7": {
+                "unit": "Hrs",
+                "endRange": "Inf",
+                "description": "$0.096 per On Demand Linux m5.large Instance Hour",
+                "beginRange": "0",
+                "rateCode": "M5LARGE.JRTCKXETXF.6YS6EN2CT7",
+                "pricePerUnit": {"USD": "0.0960000000"}
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "AmazonECS": [
+    {
+      "serviceCode": "AmazonECS",
+      "publicationDate": "2024-01-01T00:00:00Z",
+      "version": "20240101000000",
+      "terms": {
+        "OnDemand": {
+          "FARGATEVCPU.JRTCKXETXF": {
+            "sku": "FARGATEVCPU.JRTCKXETXF",
+            "offerTermCode": "JRTCKXETXF",
+            "priceDimensions": {
+              "FARGATEVCPU.JRTCKXETXF.6YS6EN2CT7": {
+                "unit": "Hrs",
+                "endRange": "Inf",
+                "description": "Fargate vCPU per hour",
+                "beginRange": "0",
+                "rateCode": "FARGATEVCPU.JRTCKXETXF.6YS6EN2CT7",
+                "pricePerUnit": {"USD": "0.0404800000"}
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "AWSLambda": [
+    {
+      "serviceCode": "AWSLambda",
+      "publicationDate": "2024-01-01T00:00:00Z",
+      "version": "20240101000000",
+      "terms": {
+        "OnDemand": {
+          "LAMBDAREQ.JRTCKXETXF": {
+            "sku": "LAMBDAREQ.JRTCKXETXF",
+            "offerTermCode": "JRTCKXETXF",
+            "priceDimensions": {
+              "LAMBDAREQ.JRTCKXETXF.6YS6EN2CT7": {
+                "unit": "Request",
+                "endRange": "Inf",
+                "description": "Lambda request",
+                "beginRange": "0",
+                "rateCode": "LAMBDAREQ.JRTCKXETXF.6YS6EN2CT7",
+                "pricePerUnit": {"USD": "0.0000002000"}
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "AmazonRDS": [
+    {
+      "serviceCode": "AmazonRDS",
+      "publicationDate": "2024-01-01T00:00:00Z",
+      "version": "20240101000000",
+      "terms": {
+        "OnDemand": {
+          "R6GLARGE.JRTCKXETXF": {
+            "sku": "R6GLARGE.JRTCKXETXF",
+            "offerTermCode": "JRTCKXETXF",
+            "priceDimensions": {
+              "R6GLARGE.JRTCKXETXF.6YS6EN2CT7": {
+                "unit": "Hrs",
+                "endRange": "Inf",
+                "description": "db.r6g.large instance hour",
+                "beginRange": "0",
+                "rateCode": "R6GLARGE.JRTCKXETXF.6YS6EN2CT7",
+                "pricePerUnit": {"USD": "0.3180000000"}
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "AmazonS3": [
+    {
+      "serviceCode": "AmazonS3",
+      "publicationDate": "2024-01-01T00:00:00Z",
+      "version": "20240101000000",
+      "terms": {
+        "OnDemand": {
+          "S3STORAGE.JRTCKXETXF": {
+            "sku": "S3STORAGE.JRTCKXETXF",
+            "offerTermCode": "JRTCKXETXF",
+            "priceDimensions": {
+              "S3STORAGE.JRTCKXETXF.6YS6EN2CT7": {
+                "unit": "GB-Mo",
+                "endRange": "Inf",
+                "description": "S3 Standard storage per GB-month",
+                "beginRange": "0",
+                "rateCode": "S3STORAGE.JRTCKXETXF.6YS6EN2CT7",
+                "pricePerUnit": {"USD": "0.0230000000"}
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "AmazonDynamoDB": [
+    {
+      "serviceCode": "AmazonDynamoDB",
+      "publicationDate": "2024-01-01T00:00:00Z",
+      "version": "20240101000000",
+      "terms": {
+        "OnDemand": {
+          "DDBSTORAGE.JRTCKXETXF": {
+            "sku": "DDBSTORAGE.JRTCKXETXF",
+            "offerTermCode": "JRTCKXETXF",
+            "priceDimensions": {
+              "DDBSTORAGE.JRTCKXETXF.6YS6EN2CT7": {
+                "unit": "GB-Mo",
+                "endRange": "Inf",
+                "description": "DynamoDB billed storage per GB-month",
+                "beginRange": "0",
+                "rateCode": "DDBSTORAGE.JRTCKXETXF.6YS6EN2CT7",
+                "pricePerUnit": {"USD": "0.2500000000"}
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "AmazonCloudFront": [
+    {
+      "serviceCode": "AmazonCloudFront",
+      "publicationDate": "2024-01-01T00:00:00Z",
+      "version": "20240101000000",
+      "terms": {
+        "OnDemand": {
+          "CFDATAOUT.JRTCKXETXF": {
+            "sku": "CFDATAOUT.JRTCKXETXF",
+            "offerTermCode": "JRTCKXETXF",
+            "priceDimensions": {
+              "CFDATAOUT.JRTCKXETXF.6YS6EN2CT7": {
+                "unit": "GB",
+                "endRange": "Inf",
+                "description": "CloudFront data transfer out per GB",
+                "beginRange": "0",
+                "rateCode": "CFDATAOUT.JRTCKXETXF.6YS6EN2CT7",
+                "pricePerUnit": {"USD": "0.0850000000"}
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "AWSELB": [
+    {
+      "serviceCode": "AWSELB",
+      "publicationDate": "2024-01-01T00:00:00Z",
+      "version": "20240101000000",
+      "terms": {
+        "OnDemand": {
+          "ELBHOURS.JRTCKXETXF": {
+            "sku": "ELBHOURS.JRTCKXETXF",
+            "offerTermCode": "JRTCKXETXF",
+            "priceDimensions": {
+              "ELBHOURS.JRTCKXETXF.6YS6EN2CT7": {
+                "unit": "Hrs",
+                "endRange": "Inf",
+                "description": "Application Load Balancer hour",
+                "beginRange": "0",
+                "rateCode": "ELBHOURS.JRTCKXETXF.6YS6EN2CT7",
+                "pricePerUnit": {"USD": "0.0225000000"}
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "AmazonAPIGateway": [
+    {
+      "serviceCode": "AmazonAPIGateway",
+      "publicationDate": "2024-01-01T00:00:00Z",
+      "version": "20240101000000",
+      "terms": {
+        "OnDemand": {
+          "APIGWREQ.JRTCKXETXF": {
+            "sku": "APIGWREQ.JRTCKXETXF",
+            "offerTermCode": "JRTCKXETXF",
+            "priceDimensions": {
+              "APIGWREQ.JRTCKXETXF.6YS6EN2CT7": {
+                "unit": "Request",
+                "endRange": "Inf",
+                "description": "API Gateway REST API request",
+                "beginRange": "0",
+                "rateCode": "APIGWREQ.JRTCKXETXF.6YS6EN2CT7",
+                "pricePerUnit": {"USD": "0.0000035000"}
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "AmazonSQS": [
+    {
+      "serviceCode": "AmazonSQS",
+      "publicationDate": "2024-01-01T00:00:00Z",
+      "version": "20240101000000",
+      "terms": {
+        "OnDemand": {
+          "SQSREQ.JRTCKXETXF": {
+            "sku": "SQSREQ.JRTCKXETXF",
+            "offerTermCode": "JRTCKXETXF",
+            "priceDimensions": {
+              "SQSREQ.JRTCKXETXF.6YS6EN2CT7": {
+                "unit": "Request",
+                "endRange": "Inf",
+                "description": "SQS standard queue request",
+                "beginRange": "0",
+                "rateCode": "SQSREQ.JRTCKXETXF.6YS6EN2CT7",
+                "pricePerUnit": {"USD": "0.0000004000"}
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "AmazonOpenSearchService": [
+    {
+      "serviceCode": "AmazonOpenSearchService",
+      "publicationDate": "2024-01-01T00:00:00Z",
+      "version": "20240101000000",
+      "terms": {
+        "OnDemand": {
+          "OSINSTANCE.JRTCKXETXF": {
+            "sku": "OSINSTANCE.JRTCKXETXF",
+            "offerTermCode": "JRTCKXETXF",
+            "priceDimensions": {
+              "OSINSTANCE.JRTCKXETXF.6YS6EN2CT7": {
+                "unit": "Hrs",
+                "endRange": "Inf",
+                "description": "r6g.large.search instance hour",
+                "beginRange": "0",
+                "rateCode": "OSINSTANCE.JRTCKXETXF.6YS6EN2CT7",
+                "pricePerUnit": {"USD": "0.4000000000"}
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

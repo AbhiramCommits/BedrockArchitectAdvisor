@@ -1,39 +1,60 @@
+import enum
 import uuid
 from datetime import datetime
-from typing import Any
 
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.models.advisory import RunStatus
+from app.schemas.architecture import ProposedArchitecture
+from app.schemas.pricing import CostEstimate
+from app.schemas.requirements import WorkloadRequirements
 
 
-class AdvisoryRequest(BaseModel):
-    raw_workload_description: str = Field(min_length=10, max_length=20000)
+class AdvisoryCreateRequest(BaseModel):
+    description: str = Field(min_length=10, max_length=20000)
+    budget_usd: float | None = Field(default=None, ge=0)
 
 
-class ArchitectureProposalRead(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-    id: uuid.UUID
-    requirements_json: dict[str, Any]
-    architecture_json: dict[str, Any]
-    cost_estimate_json: dict[str, Any]
-    technical_writeup: str
-    executive_summary: str
+class BudgetStatus(enum.StrEnum):
+    OVER = "over"
+    UNDER = "under"
 
 
-class AdvisoryRunRead(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
+class Audience(enum.StrEnum):
+    EXECUTIVE = "executive"
+    TECHNICAL = "technical"
 
-    id: uuid.UUID
+
+class AdvisoryResultResponse(BaseModel):
+    run_id: uuid.UUID
     created_at: datetime
-    raw_workload_description: str
     status: RunStatus
     model_id: str | None
     latency_ms: int | None
     input_tokens: int | None
     output_tokens: int | None
+    requirements: WorkloadRequirements
+    architecture: ProposedArchitecture
+    cost_estimate: CostEstimate
+    technical_writeup: str
+    executive_summary: str
+    budget_status: BudgetStatus | None = None
+    cost_reduction_suggestions: list[str] = Field(default_factory=list)
 
 
-class AdvisoryRunWithProposals(AdvisoryRunRead):
-    proposals: list[ArchitectureProposalRead] = []
+class AdvisoryRunListItem(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: uuid.UUID
+    created_at: datetime
+    status: RunStatus
+    model_id: str | None
+    latency_ms: int | None
+    description_preview: str
+
+
+class AdvisoryRunListResponse(BaseModel):
+    items: list[AdvisoryRunListItem]
+    total: int
+    limit: int
+    offset: int

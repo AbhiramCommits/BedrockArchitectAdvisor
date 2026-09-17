@@ -101,6 +101,16 @@ DEFAULT_CANNED_INPUTS: dict[str, dict[str, Any] | None] = {
     "ProposedArchitecture": CANNED_ARCHITECTURE,
 }
 
+DEFAULT_CANNED_EXECUTIVE_SUMMARY = (
+    "This engagement delivers a resilient customer portal that stays available during "
+    "traffic spikes while keeping internal data protected. The design removes most "
+    "infrastructure chores from your team, so engineers can focus on product features "
+    "instead of servers. The estimated monthly cost is $380.00, covering compute, "
+    "storage, and network capacity. The biggest risk is that costs could grow with "
+    "traffic if scaling policies are not reviewed regularly, so we recommend a monthly "
+    "cost review to keep spending predictable."
+)
+
 
 class FakeBedrockConverseClient:
     """Deterministic in-memory Converse stand-in; needs no AWS credentials."""
@@ -109,6 +119,7 @@ class FakeBedrockConverseClient:
         self,
         *,
         canned_inputs: dict[str, dict[str, Any] | None] | None = None,
+        canned_text: str | None = None,
         latency_ms: float = 5.0,
         input_tokens: int = 96,
         output_tokens: int = 48,
@@ -116,52 +127,77 @@ class FakeBedrockConverseClient:
         self._canned_inputs = copy.deepcopy(
             canned_inputs if canned_inputs is not None else DEFAULT_CANNED_INPUTS
         )
+        self._canned_text = canned_text or DEFAULT_CANNED_EXECUTIVE_SUMMARY
         self.latency_ms = latency_ms
         self.input_tokens = input_tokens
         self.output_tokens = output_tokens
+        self.calls: list[dict[str, Any]] = []
 
     def set_canned_input(self, tool_name: str, payload: dict[str, Any] | None) -> None:
         """Override (or disable, with None) the canned tool input for a tool name."""
         self._canned_inputs[tool_name] = copy.deepcopy(payload)
+
+    def set_canned_text(self, text: str) -> None:
+        """Override the canned plain-text response used for non-tool calls."""
+        self._canned_text = text
 
     def converse(
         self,
         *,
         messages: list[dict[str, Any]],
         system: list[dict[str, str]],
-        tool_config: dict[str, Any],
+        tool_config: dict[str, Any] | None = None,
         inference_config: dict[str, Any] | None = None,
     ) -> ConverseResult:
-        tool_name = tool_config["toolChoice"]["tool"]["name"]
-        canned = self._canned_inputs.get(tool_name)
-        if canned is None:
+        self.calls.append(
+            {
+                "messages": copy.deepcopy(messages),
+                "system": copy.deepcopy(system),
+                "tool_config": copy.deepcopy(tool_config),
+                "inference_config": copy.deepcopy(inference_config),
+            }
+        )
+        if tool_config is None:
             response: dict[str, Any] = {
                 "output": {
                     "message": {
                         "role": "assistant",
-                        "content": [{"text": "I cannot call this tool."}],
+                        "content": [{"text": self._canned_text}],
                     }
                 },
                 "stopReason": "end_turn",
             }
         else:
-            response = {
-                "output": {
-                    "message": {
-                        "role": "assistant",
-                        "content": [
-                            {
-                                "toolUse": {
-                                    "toolUseId": f"fake-tooluse-{tool_name}",
-                                    "name": tool_name,
-                                    "input": copy.deepcopy(canned),
+            tool_name = tool_config["toolChoice"]["tool"]["name"]
+            canned = self._canned_inputs.get(tool_name)
+            if canned is None:
+                response = {
+                    "output": {
+                        "message": {
+                            "role": "assistant",
+                            "content": [{"text": "I cannot call this tool."}],
+                        }
+                    },
+                    "stopReason": "end_turn",
+                }
+            else:
+                response = {
+                    "output": {
+                        "message": {
+                            "role": "assistant",
+                            "content": [
+                                {
+                                    "toolUse": {
+                                        "toolUseId": f"fake-tooluse-{tool_name}",
+                                        "name": tool_name,
+                                        "input": copy.deepcopy(canned),
+                                    }
                                 }
-                            }
-                        ],
-                    }
-                },
-                "stopReason": "tool_use",
-            }
+                            ],
+                        }
+                    },
+                    "stopReason": "tool_use",
+                }
         response["usage"] = {"inputTokens": self.input_tokens, "outputTokens": self.output_tokens}
         return ConverseResult(
             response=response,

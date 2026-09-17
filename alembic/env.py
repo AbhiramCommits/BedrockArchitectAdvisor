@@ -9,6 +9,7 @@ from alembic import context
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import app.models.advisory  # noqa: E402,F401
+import app.models.pricing  # noqa: E402,F401
 from app.config import get_settings  # noqa: E402
 from app.models import Base  # noqa: E402
 

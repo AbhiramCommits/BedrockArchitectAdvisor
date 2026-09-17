@@ -1,0 +1,75 @@
+from app.schemas.architecture import ProposedArchitecture
+from app.schemas.pricing import ComponentCostLineItem, CostConfidence, CostEstimate
+from app.schemas.requirements import WorkloadRequirements
+from app.services.fake_bedrock import CANNED_ARCHITECTURE, FakeBedrockConverseClient
+from app.services.narrator import (
+    EXECUTIVE_SUMMARY_MAX_TOKENS,
+    render_executive_summary,
+    render_technical_writeup,
+)
+
+
+def _reqs() -> WorkloadRequirements:
+    return WorkloadRequirements(
+        workload_name="fake-customer-portal",
+        workload_type="web_app",
+        peak_requests_per_second=250.0,
+        monthly_data_volume_gb=1200.0,
+        data_sensitivity="internal",
+        compliance_frameworks=["SOC 2"],
+        availability_target="multi_az",
+        monthly_budget_usd=5000.0,
+        stateful=True,
+        latency_sensitivity_ms=200,
+        assumptions_made=["assumed read-heavy traffic"],
+    )
+
+
+def _arch() -> ProposedArchitecture:
+    return ProposedArchitecture.model_validate(CANNED_ARCHITECTURE)
+
+
+def _cost() -> CostEstimate:
+    return CostEstimate(
+        line_items=[
+            ComponentCostLineItem(
+                aws_service="Amazon ECS Fargate", monthly_cost_usd=87.44, currency="USD"
+            ),
+            ComponentCostLineItem(
+                aws_service="Amazon Aurora PostgreSQL", monthly_cost_usd=292.56, currency="USD"
+            ),
+        ],
+        total_monthly_usd=380.00,
+        currency="USD",
+        confidence=CostConfidence.HIGH,
+        unpriced_components=[],
+    )
+
+
+def test_technical_writeup_renders_deterministic_markdown() -> None:
+    text = render_technical_writeup(_reqs(), _arch(), _cost())
+    assert "## Components" in text
+    assert "| Amazon ECS Fargate |" in text
+    assert "### Operational Excellence" in text
+    assert "### Sustainability" in text
+    assert "Tradeoff accepted" in text
+    assert "$380.00" in text
+    assert "$87.44" in text
+
+
+def test_technical_writeup_marks_unpriced_components() -> None:
+    cost = _cost().model_copy(update={"line_items": []})
+    text = render_technical_writeup(_reqs(), _arch(), cost)
+    assert "unpriced" in text
+
+
+def test_executive_summary_uses_one_bedrock_call() -> None:
+    fake = FakeBedrockConverseClient(canned_text="Plain English summary of the outcome.")
+    text = render_executive_summary(_reqs(), _arch(), _cost(), client=fake)
+    assert text == "Plain English summary of the outcome."
+    assert len(fake.calls) == 1
+    call = fake.calls[0]
+    assert call["tool_config"] is None
+    assert call["inference_config"]["maxTokens"] == EXECUTIVE_SUMMARY_MAX_TOKENS
+    assert "200 words" in call["system"][0]["text"]
+    assert "must not mention any AWS service names" in call["system"][0]["text"]

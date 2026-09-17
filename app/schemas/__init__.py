@@ -1,10 +1,18 @@
-from app.schemas.advisory import AdvisoryRequest, AdvisoryRunRead
+from app.schemas.advisory import (
+    AdvisoryCreateRequest,
+    AdvisoryResultResponse,
+    AdvisoryRunListItem,
+    AdvisoryRunListResponse,
+    Audience,
+    BudgetStatus,
+)
 from app.schemas.architecture import (
     ArchitectureComponent,
     Pillar,
     PillarAssessment,
     ProposedArchitecture,
 )
+from app.schemas.pricing import ComponentCostLineItem, CostConfidence, CostEstimate
 from app.schemas.requirements import (
     AvailabilityTarget,
     DataSensitivity,
@@ -13,10 +21,17 @@ from app.schemas.requirements import (
 )
 
 __all__ = [
-    "AdvisoryRequest",
-    "AdvisoryRunRead",
+    "AdvisoryCreateRequest",
+    "AdvisoryResultResponse",
+    "AdvisoryRunListItem",
+    "AdvisoryRunListResponse",
     "ArchitectureComponent",
+    "Audience",
     "AvailabilityTarget",
+    "BudgetStatus",
+    "ComponentCostLineItem",
+    "CostConfidence",
+    "CostEstimate",
     "DataSensitivity",
     "Pillar",
     "PillarAssessment",

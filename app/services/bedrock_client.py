@@ -35,9 +35,40 @@ class ConverseClient(Protocol):
         *,
         messages: list[dict[str, Any]],
         system: list[dict[str, str]],
-        tool_config: dict[str, Any],
+        tool_config: dict[str, Any] | None = None,
         inference_config: dict[str, Any] | None = None,
     ) -> ConverseResult: ...
+
+
+class MeteredConverseClient:
+    """Aggregates latency and token usage across every Converse call it wraps."""
+
+    def __init__(self, inner: ConverseClient) -> None:
+        self._inner = inner
+        self.calls = 0
+        self.total_latency_ms = 0.0
+        self.total_input_tokens = 0
+        self.total_output_tokens = 0
+
+    def converse(
+        self,
+        *,
+        messages: list[dict[str, Any]],
+        system: list[dict[str, str]],
+        tool_config: dict[str, Any] | None = None,
+        inference_config: dict[str, Any] | None = None,
+    ) -> ConverseResult:
+        result = self._inner.converse(
+            messages=messages,
+            system=system,
+            tool_config=tool_config,
+            inference_config=inference_config,
+        )
+        self.calls += 1
+        self.total_latency_ms += result.latency_ms
+        self.total_input_tokens += result.input_tokens
+        self.total_output_tokens += result.output_tokens
+        return result
 
 
 class BedrockConverseClient:
@@ -65,7 +96,7 @@ class BedrockConverseClient:
         *,
         messages: list[dict[str, Any]],
         system: list[dict[str, str]],
-        tool_config: dict[str, Any],
+        tool_config: dict[str, Any] | None = None,
         inference_config: dict[str, Any] | None = None,
     ) -> ConverseResult:
         for attempt in range(1, self.max_attempts + 1):
@@ -112,15 +143,16 @@ class BedrockConverseClient:
         *,
         messages: list[dict[str, Any]],
         system: list[dict[str, str]],
-        tool_config: dict[str, Any],
+        tool_config: dict[str, Any] | None,
         inference_config: dict[str, Any] | None,
     ) -> dict[str, Any]:
         kwargs: dict[str, Any] = {
             "modelId": self.model_id,
             "messages": messages,
             "system": system,
-            "toolConfig": tool_config,
         }
+        if tool_config is not None:
+            kwargs["toolConfig"] = tool_config
         if inference_config is not None:
             kwargs["inferenceConfig"] = inference_config
         return self._client.converse(**kwargs)
@@ -168,6 +200,13 @@ def extract_tool_use_input(response: dict[str, Any]) -> dict[str, Any]:
         if tool_use is not None:
             return tool_use.get("input") or {}
     raise ToolUseNotFoundError("converse response contained no toolUse block")
+
+
+def extract_text(response: dict[str, Any]) -> str:
+    """Return the concatenated text blocks of a Converse response."""
+    message = (response.get("output") or {}).get("message") or {}
+    parts = [block.get("text", "") for block in message.get("content") or [] if "text" in block]
+    return "".join(parts).strip()
 
 
 def get_bedrock_client(settings: Settings | None = None) -> ConverseClient:

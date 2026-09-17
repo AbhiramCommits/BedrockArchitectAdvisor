@@ -2,11 +2,13 @@ import enum
 import uuid
 from datetime import datetime
 
-from sqlalchemy import DateTime, Enum, ForeignKey, Integer, Text, func
+from sqlalchemy import JSON, DateTime, Enum, ForeignKey, Integer, Text, func
 from sqlalchemy.dialects.postgresql import JSONB, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.models.base import Base
+
+JSONVariant = JSON().with_variant(JSONB, "postgresql")
 
 
 class RunStatus(enum.StrEnum):
@@ -48,9 +50,9 @@ class ArchitectureProposal(Base):
         nullable=False,
         index=True,
     )
-    requirements_json: Mapped[dict] = mapped_column(JSONB, nullable=False)
-    architecture_json: Mapped[dict] = mapped_column(JSONB, nullable=False)
-    cost_estimate_json: Mapped[dict] = mapped_column(JSONB, nullable=False)
+    requirements_json: Mapped[dict] = mapped_column(JSONVariant, nullable=False)
+    architecture_json: Mapped[dict] = mapped_column(JSONVariant, nullable=False)
+    cost_estimate_json: Mapped[dict] = mapped_column(JSONVariant, nullable=False)
     technical_writeup: Mapped[str] = mapped_column(Text, nullable=False)
     executive_summary: Mapped[str] = mapped_column(Text, nullable=False)
 
