@@ -1,0 +1,27 @@
+name: static_site_marketing
+description: >
+  We publish a corporate marketing website: mostly static pages, a blog, and downloadable
+  whitepapers. Traffic is spiky around product launches, up to 3000 requests per second,
+  and about 800 GB of content is served per month. Content is fully public. There is no
+  login and no server-side state. We need a global content delivery network so pages load
+  fast everywhere, but we do not need multi-region application logic.
+expected_services:
+  - Amazon S3
+  - Amazon CloudFront
+forbidden_services:
+  - Amazon EC2
+  - Amazon Aurora PostgreSQL
+reference_monthly_usd: 193.00
+expected_requirements:
+  workload_name: marketing-site
+  workload_type: static_site
+  peak_requests_per_second: 3000.0
+  monthly_data_volume_gb: 800.0
+  data_sensitivity: public
+  compliance_frameworks: []
+  availability_target: multi_az
+  monthly_budget_usd: null
+  stateful: false
+  latency_sensitivity_ms: 500
+  assumptions_made:
+    - "assumed no dynamic server-side logic"

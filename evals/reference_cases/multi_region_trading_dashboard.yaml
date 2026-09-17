@@ -1,0 +1,31 @@
+name: multi_region_trading_dashboard
+description: >
+  We run a trading dashboard used by customers in North America, Europe, and Asia. It must
+  stay available even if an entire AWS region goes down, with failover to a secondary
+  region within a couple of minutes. Users read live positions and place small trades;
+  peak load is 1000 requests per second globally and about 2 TB of data per month. The
+  data is financial and must comply with SOC 2. Latency must stay under 400 milliseconds.
+  We need application capacity in at least two regions with load balancing in each.
+expected_services:
+  - Amazon CloudFront
+  - Amazon DynamoDB
+  - Amazon ECS Fargate
+  - Amazon ECS Fargate
+  - Elastic Load Balancing
+  - Elastic Load Balancing
+forbidden_services:
+  - Amazon Aurora PostgreSQL
+reference_monthly_usd: 502.72
+expected_requirements:
+  workload_name: trading-dashboard
+  workload_type: web_app
+  peak_requests_per_second: 1000.0
+  monthly_data_volume_gb: 2000.0
+  data_sensitivity: internal
+  compliance_frameworks: ["SOC 2"]
+  availability_target: multi_region
+  monthly_budget_usd: null
+  stateful: true
+  latency_sensitivity_ms: 400
+  assumptions_made:
+    - "assumed warm-standby in a second region is sufficient"

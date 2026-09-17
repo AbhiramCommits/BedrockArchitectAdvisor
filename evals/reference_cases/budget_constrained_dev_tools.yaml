@@ -1,0 +1,30 @@
+name: budget_constrained_dev_tools
+description: >
+  We are a two-person startup building internal developer tools. Money is tight: our
+  absolute ceiling is $150 per month for infrastructure. We need a simple API, a small
+  static site, and nightly cleanup jobs. Traffic is tiny, under 5 requests per second, and
+  data volume is under 50 GB per month. Data is internal and unregulated. Everything can
+  live in one region and occasional downtime is acceptable as long as it recovers
+  automatically. We care far more about staying under budget than about performance.
+expected_services:
+  - AWS Lambda
+  - Amazon S3
+  - Amazon API Gateway
+forbidden_services:
+  - Amazon EC2
+  - Amazon Aurora PostgreSQL
+reference_monthly_usd: 59.01
+max_monthly_usd: 150.0
+expected_requirements:
+  workload_name: dev-tools
+  workload_type: internal_api
+  peak_requests_per_second: 5.0
+  monthly_data_volume_gb: 50.0
+  data_sensitivity: internal
+  compliance_frameworks: []
+  availability_target: single_az
+  monthly_budget_usd: 150.0
+  stateful: false
+  latency_sensitivity_ms: null
+  assumptions_made:
+    - "assumed traffic stays low but occasionally bursty"

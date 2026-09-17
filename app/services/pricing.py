@@ -32,6 +32,8 @@ SERVICE_CODE_MAP: dict[str, str] = {
     "Amazon API Gateway": "AmazonAPIGateway",
     "Amazon SQS": "AmazonSQS",
     "Amazon OpenSearch Service": "AmazonOpenSearchService",
+    "Amazon Kinesis Data Streams": "AmazonKinesis",
+    "Amazon SageMaker": "AmazonSageMaker",
 }
 
 
@@ -190,6 +192,24 @@ SERVICE_PRICING: dict[str, dict[str, DimensionPlan]] = {
                 "instanceType": "r6g.large.search",
                 "location": "US East (N. Virginia)",
                 "usageType": "ESInstance",
+            }
+        ),
+    },
+    "AmazonKinesis": {
+        "shard_hours": DimensionPlan(
+            filters={
+                "group": "Kinesis",
+                "groupDescription": "Shard Hour",
+                "location": "US East (N. Virginia)",
+            }
+        ),
+    },
+    "AmazonSageMaker": {
+        "instance_hours": DimensionPlan(
+            filters={
+                "instanceType": "ml.c5.large",
+                "location": "US East (N. Virginia)",
+                "usageType": "USE2-CPU-Hours:Inference",
             }
         ),
     },

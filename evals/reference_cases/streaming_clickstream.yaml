@@ -1,0 +1,28 @@
+name: streaming_clickstream
+description: >
+  We collect clickstream events from our web properties, about 40 thousand events per
+  second at peak, and need them available for real-time dashboards within ten seconds.
+  The stream is bursty and we must not lose events during traffic spikes. We see around
+  3 TB of events per month. The data is internal analytics subject to SOC 2 access
+  controls, nothing stricter. Losing a few minutes of processing during a rare outage is
+  acceptable as long as events are retained and replayable.
+expected_services:
+  - Amazon Kinesis Data Streams
+  - AWS Lambda
+  - Amazon S3
+forbidden_services:
+  - Amazon Aurora PostgreSQL
+reference_monthly_usd: 34.96
+expected_requirements:
+  workload_name: clickstream-pipeline
+  workload_type: streaming
+  peak_requests_per_second: 40000.0
+  monthly_data_volume_gb: 3000.0
+  data_sensitivity: internal
+  compliance_frameworks: ["SOC 2"]
+  availability_target: multi_az
+  monthly_budget_usd: null
+  stateful: false
+  latency_sensitivity_ms: 10000
+  assumptions_made:
+    - "assumed exactly-once processing is not required"

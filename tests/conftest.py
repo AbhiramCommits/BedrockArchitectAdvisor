@@ -1,6 +1,4 @@
-import json
 from collections.abc import Iterator
-from pathlib import Path
 
 import pytest
 from fastapi.testclient import TestClient
@@ -14,26 +12,12 @@ from app.main import create_app
 from app.models import Base
 from app.services.fake_bedrock import FakeBedrockConverseClient
 from app.services.pricing import InMemoryPriceCacheStore, PricingService
-
-FIXTURE_PATH = Path(__file__).parent / "fixtures" / "pricing_responses.json"
-
-
-class StubPricingClient:
-    """Offline stand-in for the boto3 pricing client, served from a checked-in fixture."""
-
-    def __init__(self, responses: dict[str, list[dict]]) -> None:
-        self._responses = responses
-        self.calls: list[dict] = []
-
-    def get_products(self, *, ServiceCode: str, Filters: list | None = None, **kwargs) -> dict:
-        self.calls.append({"service_code": ServiceCode, "filters": Filters})
-        products = self._responses.get(ServiceCode, [])
-        return {"FormatVersion": "aws_v1", "PriceList": [json.dumps(p) for p in products]}
+from evals.offline_clients import StubPricingClient, load_pricing_fixture
 
 
 @pytest.fixture
 def pricing_responses() -> dict:
-    return json.loads(FIXTURE_PATH.read_text())
+    return load_pricing_fixture()
 
 
 @pytest.fixture

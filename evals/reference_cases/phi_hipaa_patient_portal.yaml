@@ -1,0 +1,30 @@
+name: phi_hipaa_patient_portal
+description: >
+  We are building a patient portal for a healthcare provider where patients view lab
+  results, schedule appointments, and message their care team. This is protected health
+  information, so we must comply with HIPAA: encryption at rest and in transit, audit
+  logging, and strict access controls. Peak load is about 150 requests per second with
+  1.5 TB of new data per month. The portal must survive an availability-zone failure and
+  interactions should feel responsive under 300 milliseconds. State must survive restarts.
+expected_services:
+  - Amazon ECS Fargate
+  - Amazon Aurora PostgreSQL
+  - Elastic Load Balancing
+  - Amazon CloudFront
+  - Amazon S3
+forbidden_services:
+  - Amazon OpenSearch Service
+reference_monthly_usd: 589.42
+expected_requirements:
+  workload_name: patient-portal
+  workload_type: web_app
+  peak_requests_per_second: 150.0
+  monthly_data_volume_gb: 1500.0
+  data_sensitivity: phi
+  compliance_frameworks: ["HIPAA"]
+  availability_target: multi_az
+  monthly_budget_usd: null
+  stateful: true
+  latency_sensitivity_ms: 300
+  assumptions_made:
+    - "assumed a business associate agreement (BAA) is in place with AWS"

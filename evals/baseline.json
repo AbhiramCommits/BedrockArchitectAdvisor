@@ -1,0 +1,6 @@
+{
+  "min_mean_overall_score": 0.9,
+  "backend": "fake",
+  "generated_at": "2026-09-17",
+  "note": "Deterministic offline eval across evals/reference_cases. Bump only with evidence."
+}

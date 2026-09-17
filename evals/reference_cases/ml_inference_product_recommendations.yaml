@@ -1,0 +1,28 @@
+name: ml_inference_product_recommendations
+description: >
+  We serve personalized product recommendations to shoppers. The model is retrained
+  nightly and inference runs on CPU, serving about 120 requests per second at peak with a
+  150 millisecond latency target. We process around 2 TB of feature and event data per
+  month. The data is internal with no special compliance frameworks. The service should
+  stay available across availability zones, but a brief outage during a deploy is
+  tolerable.
+expected_services:
+  - Amazon SageMaker
+  - Amazon S3
+  - AWS Lambda
+forbidden_services:
+  - Amazon Aurora PostgreSQL
+reference_monthly_usd: 53.21
+expected_requirements:
+  workload_name: product-recommender
+  workload_type: ml_inference
+  peak_requests_per_second: 120.0
+  monthly_data_volume_gb: 2000.0
+  data_sensitivity: internal
+  compliance_frameworks: []
+  availability_target: multi_az
+  monthly_budget_usd: null
+  stateful: false
+  latency_sensitivity_ms: 150
+  assumptions_made:
+    - "assumed CPU-only inference is sufficient"

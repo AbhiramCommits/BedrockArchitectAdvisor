@@ -1,0 +1,29 @@
+name: pci_payments_gateway
+description: >
+  We process credit-card payments for online merchants. Cardholder data flows through our
+  payment API, so we must comply with PCI DSS: the card data environment must be
+  segmented, data encrypted at rest and in transit, and access strictly audited. We handle
+  about 400 authorizations per second at peak and roughly 600 GB of data per month. The
+  service must be multi-AZ and responses must stay under 250 milliseconds. We must never
+  store raw card numbers in general-purpose object storage.
+expected_services:
+  - Amazon API Gateway
+  - Amazon ECS Fargate
+  - Amazon Aurora PostgreSQL
+  - Amazon SQS
+forbidden_services:
+  - Amazon S3
+reference_monthly_usd: 423.00
+expected_requirements:
+  workload_name: payments-gateway
+  workload_type: web_app
+  peak_requests_per_second: 400.0
+  monthly_data_volume_gb: 600.0
+  data_sensitivity: pci
+  compliance_frameworks: ["PCI DSS"]
+  availability_target: multi_az
+  monthly_budget_usd: null
+  stateful: true
+  latency_sensitivity_ms: 250
+  assumptions_made:
+    - "assumed card numbers are tokenized before persistence"

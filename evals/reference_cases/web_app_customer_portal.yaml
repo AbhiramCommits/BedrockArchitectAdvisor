@@ -1,0 +1,30 @@
+name: web_app_customer_portal
+description: >
+  Our company runs a customer self-service portal where users log in to view their order
+  history, update account details, and download invoices. Traffic peaks at about 250
+  requests per second during business hours, mostly reads with occasional writes. We store
+  roughly 1.2 TB of new data per month in a relational database, and the data includes
+  names, addresses, and order history, which we treat as internal data subject to SOC 2.
+  We need the site to survive an availability-zone failure, and page loads should stay
+  under 200 milliseconds. State must survive restarts.
+expected_services:
+  - Amazon ECS Fargate
+  - Amazon Aurora PostgreSQL
+  - Elastic Load Balancing
+  - Amazon CloudFront
+forbidden_services:
+  - Amazon DynamoDB
+reference_monthly_usd: 566.42
+expected_requirements:
+  workload_name: customer-portal
+  workload_type: web_app
+  peak_requests_per_second: 250.0
+  monthly_data_volume_gb: 1200.0
+  data_sensitivity: internal
+  compliance_frameworks: ["SOC 2"]
+  availability_target: multi_az
+  monthly_budget_usd: null
+  stateful: true
+  latency_sensitivity_ms: 200
+  assumptions_made:
+    - "assumed read-heavy traffic with occasional writes"

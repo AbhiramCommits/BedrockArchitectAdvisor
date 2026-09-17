@@ -1,0 +1,27 @@
+name: batch_etl_nightly_analytics
+description: >
+  Every night we run a batch pipeline that ingests about 500 GB of raw event files,
+  transforms them, and publishes aggregate reports to our data lake. The job runs for
+  about three hours and nobody minds if a failed run retries an hour later. The data is
+  internal analytics material with no compliance obligations beyond basic access control.
+  We are not latency sensitive and everything can live in a single region.
+expected_services:
+  - Amazon S3
+  - AWS Lambda
+  - Amazon ECS Fargate
+forbidden_services:
+  - Amazon Redshift
+reference_monthly_usd: 111.45
+expected_requirements:
+  workload_name: nightly-analytics
+  workload_type: batch_etl
+  peak_requests_per_second: 0.0
+  monthly_data_volume_gb: 500.0
+  data_sensitivity: internal
+  compliance_frameworks: []
+  availability_target: single_az
+  monthly_budget_usd: null
+  stateful: false
+  latency_sensitivity_ms: null
+  assumptions_made:
+    - "assumed a nightly cadence with retries is acceptable"

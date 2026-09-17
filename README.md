@@ -21,6 +21,11 @@ curl -X POST localhost:8001/api/v1/advisory \
   -d '{"description": "A customer portal doing 250 requests per second with user accounts.", "budget_usd": 10}'
 ```
 
-Other targets: `make test`, `make lint`, `make down`.
+Other targets: `make test`, `make lint`, `make eval`, `make down`.
+
+`make eval` runs the offline evaluation harness (`evals/run_eval.py`) over the 10 reference
+cases in `evals/reference_cases/`, writing per-case JSON and a `report.md` into
+`evals/results/`. The CI regression gate (`tests/test_eval_regression.py`) fails if the
+aggregate score drops below `evals/baseline.json`.
 
 Note: the `db` service is published on host port 5434 (5432 is a common conflict). The API listens on host port 8001.

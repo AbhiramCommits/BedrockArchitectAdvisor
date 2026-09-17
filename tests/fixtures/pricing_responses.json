@@ -273,5 +273,55 @@
         }
       }
     }
+  ],
+  "AmazonKinesis": [
+    {
+      "serviceCode": "AmazonKinesis",
+      "publicationDate": "2024-01-01T00:00:00Z",
+      "version": "20240101000000",
+      "terms": {
+        "OnDemand": {
+          "KINESSHARD.JRTCKXETXF": {
+            "sku": "KINESSHARD.JRTCKXETXF",
+            "offerTermCode": "JRTCKXETXF",
+            "priceDimensions": {
+              "KINESSHARD.JRTCKXETXF.6YS6EN2CT7": {
+                "unit": "Hrs",
+                "endRange": "Inf",
+                "description": "Kinesis shard hour",
+                "beginRange": "0",
+                "rateCode": "KINESSHARD.JRTCKXETXF.6YS6EN2CT7",
+                "pricePerUnit": {"USD": "0.0150000000"}
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "AmazonSageMaker": [
+    {
+      "serviceCode": "AmazonSageMaker",
+      "publicationDate": "2024-01-01T00:00:00Z",
+      "version": "20240101000000",
+      "terms": {
+        "OnDemand": {
+          "SMC5LARGE.JRTCKXETXF": {
+            "sku": "SMC5LARGE.JRTCKXETXF",
+            "offerTermCode": "JRTCKXETXF",
+            "priceDimensions": {
+              "SMC5LARGE.JRTCKXETXF.6YS6EN2CT7": {
+                "unit": "Hrs",
+                "endRange": "Inf",
+                "description": "ml.c5.large inference instance hour",
+                "beginRange": "0",
+                "rateCode": "SMC5LARGE.JRTCKXETXF.6YS6EN2CT7",
+                "pricePerUnit": {"USD": "0.0400000000"}
+              }
+            }
+          }
+        }
+      }
+    }
   ]
 }
