@@ -2,7 +2,7 @@
 
 ## What this is
 
-A FastAPI service that takes a plain-language description of a customer workload and returns a proposed AWS reference architecture. Each proposal includes cost estimates and Well-Architected tradeoffs. Proposals are generated via Amazon Bedrock (with a fake client for local development) and AWS pricing data. Runs and proposals are persisted in PostgreSQL 16. This is the skeleton only; the LLM generation logic lands next.
+A FastAPI service that takes a plain-language description of a customer workload and returns a proposed AWS reference architecture. Each proposal includes cost estimates and Well-Architected tradeoffs. The pipeline extracts structured requirements and generates the architecture via Amazon Bedrock Converse tool-forced structured output (with a deterministic fake client for local development). Runs and proposals are persisted in PostgreSQL 16. API wiring and advisory persistence land next.
 
 ## Local run
 

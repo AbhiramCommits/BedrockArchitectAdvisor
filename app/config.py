@@ -11,7 +11,7 @@ class Settings(BaseSettings):
     )
 
     aws_region: str = "us-east-1"
-    bedrock_model_id: str = "anthropic.claude-3-5-sonnet-20241022-v2:0"
+    bedrock_model_id: str = "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
     database_url: str = "postgresql+psycopg://advisor:advisor@localhost:5434/advisor"
     pricing_cache_ttl_seconds: int = 3600
     use_fake_bedrock: bool = False

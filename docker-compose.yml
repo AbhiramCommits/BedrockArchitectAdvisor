@@ -19,7 +19,7 @@ services:
     build: .
     environment:
       AWS_REGION: us-east-1
-      BEDROCK_MODEL_ID: anthropic.claude-3-5-sonnet-20241022-v2:0
+      BEDROCK_MODEL_ID: us.anthropic.claude-sonnet-4-5-20250929-v1:0
       DATABASE_URL: postgresql+psycopg://advisor:advisor@db:5432/advisor
       PRICING_CACHE_TTL_SECONDS: "3600"
       USE_FAKE_BEDROCK: "true"
