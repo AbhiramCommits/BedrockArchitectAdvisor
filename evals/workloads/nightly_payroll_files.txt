@@ -1,0 +1,1 @@
+Every night our payroll vendor drops about 300 CSV files, 4 GB in total, on an SFTP server. We need to validate them, load them into a database and mail a report before 6 am. If a run fails, we need to repeat it without paying anyone twice. The files contain salaries and bank accounts.

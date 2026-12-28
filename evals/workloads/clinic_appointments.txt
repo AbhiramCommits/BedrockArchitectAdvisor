@@ -1,0 +1,1 @@
+We run 40 dental clinics and want online appointment booking with SMS reminders. About 20 requests per second at the busiest time and 15 GB of new data a month. Records include names, phone numbers and treatment notes, so HIPAA applies. One hour of downtime is acceptable at night, not during the day. Budget is 1,500 dollars a month.

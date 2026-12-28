@@ -45,7 +45,14 @@ class StubPricingClient:
 
     def get_products(self, *, ServiceCode: str, Filters: list | None = None, **kwargs) -> dict:
         self.calls.append({"service_code": ServiceCode, "filters": Filters})
-        products = self._responses.get(ServiceCode, [])
+        products = [
+            product
+            for product in self._responses.get(ServiceCode, [])
+            if all(
+                product["product"]["attributes"].get(f["Field"]) == f["Value"]
+                for f in Filters or []
+            )
+        ]
         return {"FormatVersion": "aws_v1", "PriceList": [json.dumps(p) for p in products]}
 
 

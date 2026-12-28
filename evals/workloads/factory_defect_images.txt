@@ -1,0 +1,1 @@
+Twelve cameras on a production line each take one 3 MB photo per second, two shifts a day. A model has to flag defects within two seconds, and we keep only the flagged photos, about 1 percent, for a year. The factory's internet connection sometimes fails for a few minutes.

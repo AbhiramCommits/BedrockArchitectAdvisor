@@ -35,7 +35,8 @@ def render_technical_writeup(
     reqs: WorkloadRequirements, arch: ProposedArchitecture, cost: CostEstimate
 ) -> str:
     """Deterministic Markdown technical writeup; no LLM call involved."""
-    cost_by_service = {item.aws_service: item for item in cost.line_items}
+    # Line items are in the order of the components; a service can appear twice.
+    priced = list(zip(arch.components, cost.line_items, strict=True))
     lines: list[str] = [f"# Technical Writeup: {reqs.workload_name}", ""]
 
     lines += ["## Workload Requirements", ""]
@@ -74,12 +75,9 @@ def render_technical_writeup(
         "| AWS Service | Role | Justification | Pricing Dimensions | Est. Monthly Cost |",
         "| --- | --- | --- | --- | --- |",
     ]
-    for component in arch.components:
-        item = cost_by_service.get(component.aws_service)
+    for component, item in priced:
         cost_cell = (
-            f"${item.monthly_cost_usd:,.2f}"
-            if item is not None and item.monthly_cost_usd is not None
-            else "unpriced"
+            f"${item.monthly_cost_usd:,.2f}" if item.monthly_cost_usd is not None else "unpriced"
         )
         dimensions = ", ".join(
             f"`{key}={value:g}`" for key, value in component.pricing_dimensions.items()
@@ -110,12 +108,9 @@ def render_technical_writeup(
 
     lines += ["## Cost Breakdown", ""]
     lines += ["| Component | Monthly Cost (USD) |", "| --- | --- |"]
-    for component in arch.components:
-        item = cost_by_service.get(component.aws_service)
+    for component, item in priced:
         amount = (
-            f"{item.monthly_cost_usd:,.2f}"
-            if item is not None and item.monthly_cost_usd is not None
-            else "unpriced"
+            f"{item.monthly_cost_usd:,.2f}" if item.monthly_cost_usd is not None else "unpriced"
         )
         lines.append(f"| {component.aws_service} | {amount} |")
     lines.append("")

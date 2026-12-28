@@ -80,7 +80,7 @@ def test_full_advisory_flow_against_postgres(pg_client, pg_engine) -> None:
     body = response.json()
     assert body["status"] == "complete"
     assert body["model_id"]
-    assert body["cost_estimate"]["total_monthly_usd"] == pytest.approx(380.00)
+    assert body["cost_estimate"]["total_monthly_usd"] == pytest.approx(242.75)
     assert body["budget_status"] == "over"
     assert len(body["cost_reduction_suggestions"]) == 3
     run_id = body["run_id"]

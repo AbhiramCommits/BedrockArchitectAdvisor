@@ -1,0 +1,1 @@
+A mobile game with 2 million players a day. The app reads and writes scores, about 4,000 requests per second at peak, and shows a global and a friends leaderboard that must feel instant. Losing a few seconds of scores in a crash is fine.

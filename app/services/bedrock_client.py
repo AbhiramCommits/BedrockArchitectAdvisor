@@ -15,7 +15,16 @@ from app.middleware import get_request_id
 
 logger = logging.getLogger(__name__)
 
-RETRYABLE_ERROR_CODES = frozenset({"ThrottlingException"})
+RETRYABLE_ERROR_CODES = frozenset(
+    {
+        "ThrottlingException",
+        "ServiceUnavailableException",
+        "InternalServerException",
+        "ModelNotReadyException",
+    }
+)
+# A long proposal can take more than botocore's default of 60 seconds.
+READ_TIMEOUT_SECONDS = 300
 DEFAULT_MAX_ATTEMPTS = 5
 DEFAULT_BASE_DELAY_SECONDS = 0.5
 
@@ -89,7 +98,7 @@ class BedrockConverseClient:
         self._client = boto3.client(
             "bedrock-runtime",
             region_name=settings.aws_region,
-            config=Config(retries={"max_attempts": 0}),
+            config=Config(retries={"max_attempts": 0}, read_timeout=READ_TIMEOUT_SECONDS),
         )
 
     def converse(
@@ -110,10 +119,10 @@ class BedrockConverseClient:
                     inference_config=inference_config,
                 )
             except ClientError as exc:
-                if self._is_throttling(exc) and attempt < self.max_attempts:
+                if self._is_retryable(exc) and attempt < self.max_attempts:
                     delay = self._backoff_seconds(attempt)
                     logger.warning(
-                        "bedrock converse throttled; retrying",
+                        "bedrock converse failed; retrying",
                         extra={
                             "model_id": self.model_id,
                             "attempt": attempt,
@@ -160,7 +169,7 @@ class BedrockConverseClient:
         return self._client.converse(**kwargs)
 
     @staticmethod
-    def _is_throttling(exc: ClientError) -> bool:
+    def _is_retryable(exc: ClientError) -> bool:
         return exc.response.get("Error", {}).get("Code") in RETRYABLE_ERROR_CODES
 
     def _backoff_seconds(self, attempt: int) -> float:

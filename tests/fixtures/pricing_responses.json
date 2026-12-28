@@ -1,327 +1,1923 @@
 {
-  "AmazonEC2": [
-    {
-      "serviceCode": "AmazonEC2",
-      "publicationDate": "2024-01-01T00:00:00Z",
-      "version": "20240101000000",
-      "terms": {
-        "OnDemand": {
-          "M5LARGE.JRTCKXETXF": {
-            "sku": "M5LARGE.JRTCKXETXF",
-            "offerTermCode": "JRTCKXETXF",
-            "priceDimensions": {
-              "M5LARGE.JRTCKXETXF.6YS6EN2CT7": {
-                "unit": "Hrs",
-                "endRange": "Inf",
-                "description": "$0.096 per On Demand Linux m5.large Instance Hour",
-                "beginRange": "0",
-                "rateCode": "M5LARGE.JRTCKXETXF.6YS6EN2CT7",
-                "pricePerUnit": {"USD": "0.0960000000"}
-              }
-            }
-          }
-        }
-      }
+ "AWSELB": [
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "LoadBalancing:Application",
+     "usagetype": "LoadBalancerUsage"
     }
-  ],
-  "AmazonECS": [
-    {
-      "serviceCode": "AmazonECS",
-      "publicationDate": "2024-01-01T00:00:00Z",
-      "version": "20240101000000",
-      "terms": {
-        "OnDemand": {
-          "FARGATEVCPU.JRTCKXETXF": {
-            "sku": "FARGATEVCPU.JRTCKXETXF",
-            "offerTermCode": "JRTCKXETXF",
-            "priceDimensions": {
-              "FARGATEVCPU.JRTCKXETXF.6YS6EN2CT7": {
-                "unit": "Hrs",
-                "endRange": "Inf",
-                "description": "Fargate vCPU per hour",
-                "beginRange": "0",
-                "rateCode": "FARGATEVCPU.JRTCKXETXF.6YS6EN2CT7",
-                "pricePerUnit": {"USD": "0.0404800000"}
-              }
-            }
-          }
-        }
-      }
+   },
+   "publicationDate": "2026-12-10T17:54:11Z",
+   "terms": {
+    "OnDemand": {
+     "37CUWUT8GSNQEPUV.JRTCKXETXF": {
+      "effectiveDate": "2026-11-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "37CUWUT8GSNQEPUV.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$0.0225 per Application LoadBalancer-hour (or partial hour)",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.0225000000"
+        },
+        "rateCode": "37CUWUT8GSNQEPUV.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "Hrs"
+       }
+      },
+      "sku": "37CUWUT8GSNQEPUV",
+      "termAttributes": {}
+     }
     }
-  ],
-  "AWSLambda": [
-    {
-      "serviceCode": "AWSLambda",
-      "publicationDate": "2024-01-01T00:00:00Z",
-      "version": "20240101000000",
-      "terms": {
-        "OnDemand": {
-          "LAMBDAREQ.JRTCKXETXF": {
-            "sku": "LAMBDAREQ.JRTCKXETXF",
-            "offerTermCode": "JRTCKXETXF",
-            "priceDimensions": {
-              "LAMBDAREQ.JRTCKXETXF.6YS6EN2CT7": {
-                "unit": "Request",
-                "endRange": "Inf",
-                "description": "Lambda request",
-                "beginRange": "0",
-                "rateCode": "LAMBDAREQ.JRTCKXETXF.6YS6EN2CT7",
-                "pricePerUnit": {"USD": "0.0000002000"}
-              }
-            }
-          }
-        }
-      }
+   }
+  },
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "LoadBalancing:Application",
+     "usagetype": "LCUUsage"
     }
-  ],
-  "AmazonRDS": [
-    {
-      "serviceCode": "AmazonRDS",
-      "publicationDate": "2024-01-01T00:00:00Z",
-      "version": "20240101000000",
-      "terms": {
-        "OnDemand": {
-          "R6GLARGE.JRTCKXETXF": {
-            "sku": "R6GLARGE.JRTCKXETXF",
-            "offerTermCode": "JRTCKXETXF",
-            "priceDimensions": {
-              "R6GLARGE.JRTCKXETXF.6YS6EN2CT7": {
-                "unit": "Hrs",
-                "endRange": "Inf",
-                "description": "db.r6g.large instance hour",
-                "beginRange": "0",
-                "rateCode": "R6GLARGE.JRTCKXETXF.6YS6EN2CT7",
-                "pricePerUnit": {"USD": "0.3180000000"}
-              }
-            }
-          }
-        }
-      }
+   },
+   "publicationDate": "2026-12-10T17:54:11Z",
+   "terms": {
+    "OnDemand": {
+     "P2XGEJ8N3KU52WA8.JRTCKXETXF": {
+      "effectiveDate": "2026-11-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "P2XGEJ8N3KU52WA8.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$0.008 per used Application load balancer capacity unit-hour (or partial hour)",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.0080000000"
+        },
+        "rateCode": "P2XGEJ8N3KU52WA8.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "LCU-Hrs"
+       }
+      },
+      "sku": "P2XGEJ8N3KU52WA8",
+      "termAttributes": {}
+     }
     }
-  ],
-  "AmazonS3": [
-    {
-      "serviceCode": "AmazonS3",
-      "publicationDate": "2024-01-01T00:00:00Z",
-      "version": "20240101000000",
-      "terms": {
-        "OnDemand": {
-          "S3STORAGE.JRTCKXETXF": {
-            "sku": "S3STORAGE.JRTCKXETXF",
-            "offerTermCode": "JRTCKXETXF",
-            "priceDimensions": {
-              "S3STORAGE.JRTCKXETXF.6YS6EN2CT7": {
-                "unit": "GB-Mo",
-                "endRange": "Inf",
-                "description": "S3 Standard storage per GB-month",
-                "beginRange": "0",
-                "rateCode": "S3STORAGE.JRTCKXETXF.6YS6EN2CT7",
-                "pricePerUnit": {"USD": "0.0230000000"}
-              }
-            }
-          }
-        }
-      }
+   }
+  },
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "LoadBalancing:Network",
+     "usagetype": "LoadBalancerUsage"
     }
-  ],
-  "AmazonDynamoDB": [
-    {
-      "serviceCode": "AmazonDynamoDB",
-      "publicationDate": "2024-01-01T00:00:00Z",
-      "version": "20240101000000",
-      "terms": {
-        "OnDemand": {
-          "DDBSTORAGE.JRTCKXETXF": {
-            "sku": "DDBSTORAGE.JRTCKXETXF",
-            "offerTermCode": "JRTCKXETXF",
-            "priceDimensions": {
-              "DDBSTORAGE.JRTCKXETXF.6YS6EN2CT7": {
-                "unit": "GB-Mo",
-                "endRange": "Inf",
-                "description": "DynamoDB billed storage per GB-month",
-                "beginRange": "0",
-                "rateCode": "DDBSTORAGE.JRTCKXETXF.6YS6EN2CT7",
-                "pricePerUnit": {"USD": "0.2500000000"}
-              }
-            }
-          }
-        }
-      }
+   },
+   "publicationDate": "2026-12-10T17:54:11Z",
+   "terms": {
+    "OnDemand": {
+     "YKBGGP5EBGDU9T5W.JRTCKXETXF": {
+      "effectiveDate": "2026-11-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "YKBGGP5EBGDU9T5W.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$0.0225 per Network LoadBalancer-hour (or partial hour)",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.0225000000"
+        },
+        "rateCode": "YKBGGP5EBGDU9T5W.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "Hrs"
+       }
+      },
+      "sku": "YKBGGP5EBGDU9T5W",
+      "termAttributes": {}
+     }
     }
-  ],
-  "AmazonCloudFront": [
-    {
-      "serviceCode": "AmazonCloudFront",
-      "publicationDate": "2024-01-01T00:00:00Z",
-      "version": "20240101000000",
-      "terms": {
-        "OnDemand": {
-          "CFDATAOUT.JRTCKXETXF": {
-            "sku": "CFDATAOUT.JRTCKXETXF",
-            "offerTermCode": "JRTCKXETXF",
-            "priceDimensions": {
-              "CFDATAOUT.JRTCKXETXF.6YS6EN2CT7": {
-                "unit": "GB",
-                "endRange": "Inf",
-                "description": "CloudFront data transfer out per GB",
-                "beginRange": "0",
-                "rateCode": "CFDATAOUT.JRTCKXETXF.6YS6EN2CT7",
-                "pricePerUnit": {"USD": "0.0850000000"}
-              }
-            }
-          }
-        }
-      }
+   }
+  },
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "LoadBalancing:Network",
+     "usagetype": "LCUUsage"
     }
-  ],
-  "AWSELB": [
-    {
-      "serviceCode": "AWSELB",
-      "publicationDate": "2024-01-01T00:00:00Z",
-      "version": "20240101000000",
-      "terms": {
-        "OnDemand": {
-          "ELBHOURS.JRTCKXETXF": {
-            "sku": "ELBHOURS.JRTCKXETXF",
-            "offerTermCode": "JRTCKXETXF",
-            "priceDimensions": {
-              "ELBHOURS.JRTCKXETXF.6YS6EN2CT7": {
-                "unit": "Hrs",
-                "endRange": "Inf",
-                "description": "Application Load Balancer hour",
-                "beginRange": "0",
-                "rateCode": "ELBHOURS.JRTCKXETXF.6YS6EN2CT7",
-                "pricePerUnit": {"USD": "0.0225000000"}
-              }
-            }
-          }
-        }
-      }
+   },
+   "publicationDate": "2026-12-10T17:54:11Z",
+   "terms": {
+    "OnDemand": {
+     "XZ2DR556MD28P9WJ.JRTCKXETXF": {
+      "effectiveDate": "2026-11-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "XZ2DR556MD28P9WJ.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$0.006 per used Network load balancer capacity unit-hour (or partial hour)",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.0060000000"
+        },
+        "rateCode": "XZ2DR556MD28P9WJ.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "LCU-Hrs"
+       }
+      },
+      "sku": "XZ2DR556MD28P9WJ",
+      "termAttributes": {}
+     }
     }
-  ],
-  "AmazonAPIGateway": [
-    {
-      "serviceCode": "AmazonAPIGateway",
-      "publicationDate": "2024-01-01T00:00:00Z",
-      "version": "20240101000000",
-      "terms": {
-        "OnDemand": {
-          "APIGWREQ.JRTCKXETXF": {
-            "sku": "APIGWREQ.JRTCKXETXF",
-            "offerTermCode": "JRTCKXETXF",
-            "priceDimensions": {
-              "APIGWREQ.JRTCKXETXF.6YS6EN2CT7": {
-                "unit": "Request",
-                "endRange": "Inf",
-                "description": "API Gateway REST API request",
-                "beginRange": "0",
-                "rateCode": "APIGWREQ.JRTCKXETXF.6YS6EN2CT7",
-                "pricePerUnit": {"USD": "0.0000035000"}
-              }
-            }
-          }
-        }
-      }
+   }
+  }
+ ],
+ "AWSEvents": [
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "PutEvents",
+     "usagetype": "USE1-Event-64K-Chunks"
     }
-  ],
-  "AmazonSQS": [
-    {
-      "serviceCode": "AmazonSQS",
-      "publicationDate": "2024-01-01T00:00:00Z",
-      "version": "20240101000000",
-      "terms": {
-        "OnDemand": {
-          "SQSREQ.JRTCKXETXF": {
-            "sku": "SQSREQ.JRTCKXETXF",
-            "offerTermCode": "JRTCKXETXF",
-            "priceDimensions": {
-              "SQSREQ.JRTCKXETXF.6YS6EN2CT7": {
-                "unit": "Request",
-                "endRange": "Inf",
-                "description": "SQS standard queue request",
-                "beginRange": "0",
-                "rateCode": "SQSREQ.JRTCKXETXF.6YS6EN2CT7",
-                "pricePerUnit": {"USD": "0.0000004000"}
-              }
-            }
-          }
-        }
-      }
+   },
+   "publicationDate": "2026-12-10T17:54:14Z",
+   "terms": {
+    "OnDemand": {
+     "ZA92ERYNKX457AJD.JRTCKXETXF": {
+      "effectiveDate": "2026-11-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "ZA92ERYNKX457AJD.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$1.00 per million EventBridge custom events received in US East (N. Virginia)",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.0000010000"
+        },
+        "rateCode": "ZA92ERYNKX457AJD.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "64K-Chunks"
+       }
+      },
+      "sku": "ZA92ERYNKX457AJD",
+      "termAttributes": {}
+     }
     }
-  ],
-  "AmazonOpenSearchService": [
-    {
-      "serviceCode": "AmazonOpenSearchService",
-      "publicationDate": "2024-01-01T00:00:00Z",
-      "version": "20240101000000",
-      "terms": {
-        "OnDemand": {
-          "OSINSTANCE.JRTCKXETXF": {
-            "sku": "OSINSTANCE.JRTCKXETXF",
-            "offerTermCode": "JRTCKXETXF",
-            "priceDimensions": {
-              "OSINSTANCE.JRTCKXETXF.6YS6EN2CT7": {
-                "unit": "Hrs",
-                "endRange": "Inf",
-                "description": "r6g.large.search instance hour",
-                "beginRange": "0",
-                "rateCode": "OSINSTANCE.JRTCKXETXF.6YS6EN2CT7",
-                "pricePerUnit": {"USD": "0.4000000000"}
-              }
-            }
-          }
-        }
-      }
+   }
+  }
+ ],
+ "AWSGlue": [
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "Jobrun",
+     "usagetype": "USE1-ETL-DPU-Hour"
     }
-  ],
-  "AmazonKinesis": [
-    {
-      "serviceCode": "AmazonKinesis",
-      "publicationDate": "2024-01-01T00:00:00Z",
-      "version": "20240101000000",
-      "terms": {
-        "OnDemand": {
-          "KINESSHARD.JRTCKXETXF": {
-            "sku": "KINESSHARD.JRTCKXETXF",
-            "offerTermCode": "JRTCKXETXF",
-            "priceDimensions": {
-              "KINESSHARD.JRTCKXETXF.6YS6EN2CT7": {
-                "unit": "Hrs",
-                "endRange": "Inf",
-                "description": "Kinesis shard hour",
-                "beginRange": "0",
-                "rateCode": "KINESSHARD.JRTCKXETXF.6YS6EN2CT7",
-                "pricePerUnit": {"USD": "0.0150000000"}
-              }
-            }
-          }
-        }
-      }
+   },
+   "publicationDate": "2026-12-15T19:19:14Z",
+   "terms": {
+    "OnDemand": {
+     "CXGYW3G8GS2SN9UG.JRTCKXETXF": {
+      "effectiveDate": "2026-12-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "CXGYW3G8GS2SN9UG.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$0.44 per Data Processing Unit-Hour for AWS Glue ETL job",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.4400000000"
+        },
+        "rateCode": "CXGYW3G8GS2SN9UG.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "DPU-Hour"
+       }
+      },
+      "sku": "CXGYW3G8GS2SN9UG",
+      "termAttributes": {}
+     }
     }
-  ],
-  "AmazonSageMaker": [
-    {
-      "serviceCode": "AmazonSageMaker",
-      "publicationDate": "2024-01-01T00:00:00Z",
-      "version": "20240101000000",
-      "terms": {
-        "OnDemand": {
-          "SMC5LARGE.JRTCKXETXF": {
-            "sku": "SMC5LARGE.JRTCKXETXF",
-            "offerTermCode": "JRTCKXETXF",
-            "priceDimensions": {
-              "SMC5LARGE.JRTCKXETXF.6YS6EN2CT7": {
-                "unit": "Hrs",
-                "endRange": "Inf",
-                "description": "ml.c5.large inference instance hour",
-                "beginRange": "0",
-                "rateCode": "SMC5LARGE.JRTCKXETXF.6YS6EN2CT7",
-                "pricePerUnit": {"USD": "0.0400000000"}
-              }
-            }
-          }
-        }
-      }
+   }
+  }
+ ],
+ "AWSLambda": [
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "",
+     "usagetype": "Request"
     }
-  ]
+   },
+   "publicationDate": "2026-12-10T23:59:12Z",
+   "terms": {
+    "OnDemand": {
+     "GU2ZS9HVP6QTQ7KE.JRTCKXETXF": {
+      "effectiveDate": "2026-12-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "GU2ZS9HVP6QTQ7KE.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "AWS Lambda - Total Requests - US East (Northern Virginia)",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.0000002000"
+        },
+        "rateCode": "GU2ZS9HVP6QTQ7KE.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "Requests"
+       }
+      },
+      "sku": "GU2ZS9HVP6QTQ7KE",
+      "termAttributes": {}
+     }
+    }
+   }
+  },
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "",
+     "usagetype": "Lambda-GB-Second"
+    }
+   },
+   "publicationDate": "2026-12-10T23:59:12Z",
+   "terms": {
+    "OnDemand": {
+     "TG3M4CAGBA3NYQBH.JRTCKXETXF": {
+      "effectiveDate": "2026-12-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "TG3M4CAGBA3NYQBH.JRTCKXETXF.CUKFZ388N3": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "AWS Lambda - Total Compute - US East (Northern Virginia)-Tier-1",
+        "endRange": "6000000000",
+        "pricePerUnit": {
+         "USD": "0.0000166667"
+        },
+        "rateCode": "TG3M4CAGBA3NYQBH.JRTCKXETXF.CUKFZ388N3",
+        "unit": "Lambda-GB-Second"
+       },
+       "TG3M4CAGBA3NYQBH.JRTCKXETXF.QZE2SB4KVB": {
+        "appliesTo": [],
+        "beginRange": "6000000000",
+        "description": "AWS Lambda - Total Compute - US East (Northern Virginia)-Tier-2",
+        "endRange": "15000000000",
+        "pricePerUnit": {
+         "USD": "0.0000150000"
+        },
+        "rateCode": "TG3M4CAGBA3NYQBH.JRTCKXETXF.QZE2SB4KVB",
+        "unit": "Lambda-GB-Second"
+       },
+       "TG3M4CAGBA3NYQBH.JRTCKXETXF.V7R92EXG27": {
+        "appliesTo": [],
+        "beginRange": "15000000000",
+        "description": "AWS Lambda - Total Compute - US East (Northern Virginia)-Tier-3",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.0000133334"
+        },
+        "rateCode": "TG3M4CAGBA3NYQBH.JRTCKXETXF.V7R92EXG27",
+        "unit": "Lambda-GB-Second"
+       }
+      },
+      "sku": "TG3M4CAGBA3NYQBH",
+      "termAttributes": {}
+     }
+    }
+   }
+  }
+ ],
+ "AWSQueueService": [
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "",
+     "usagetype": "Requests-RBP"
+    }
+   },
+   "publicationDate": "2026-12-10T17:54:25Z",
+   "terms": {
+    "OnDemand": {
+     "8RN6B8U4MERHRXP3.JRTCKXETXF": {
+      "effectiveDate": "2026-11-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "8RN6B8U4MERHRXP3.JRTCKXETXF.27HCEGFCXT": {
+        "appliesTo": [],
+        "beginRange": "200000000000",
+        "description": "$0.24 per million Amazon SQS standard requests in Tier3 in US East (N Virginia)",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.0000002400"
+        },
+        "rateCode": "8RN6B8U4MERHRXP3.JRTCKXETXF.27HCEGFCXT",
+        "unit": "Requests"
+       },
+       "8RN6B8U4MERHRXP3.JRTCKXETXF.9JVYQWEJJY": {
+        "appliesTo": [],
+        "beginRange": "100000000000",
+        "description": "$0.30 per million Amazon SQS standard requests in Tier2 in US East (N Virginia)",
+        "endRange": "200000000000",
+        "pricePerUnit": {
+         "USD": "0.0000003000"
+        },
+        "rateCode": "8RN6B8U4MERHRXP3.JRTCKXETXF.9JVYQWEJJY",
+        "unit": "Requests"
+       },
+       "8RN6B8U4MERHRXP3.JRTCKXETXF.VXGXCWQKTY": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$0.40 per million Amazon SQS standard requests in Tier1 in US East (N Virginia)",
+        "endRange": "100000000000",
+        "pricePerUnit": {
+         "USD": "0.0000004000"
+        },
+        "rateCode": "8RN6B8U4MERHRXP3.JRTCKXETXF.VXGXCWQKTY",
+        "unit": "Requests"
+       }
+      },
+      "sku": "8RN6B8U4MERHRXP3",
+      "termAttributes": {}
+     }
+    }
+   }
+  },
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "",
+     "usagetype": "Requests-FIFO-RBP"
+    }
+   },
+   "publicationDate": "2026-12-10T17:54:25Z",
+   "terms": {
+    "OnDemand": {
+     "624ZQ7K46KHFAD9Y.JRTCKXETXF": {
+      "effectiveDate": "2026-11-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "624ZQ7K46KHFAD9Y.JRTCKXETXF.27HCEGFCXT": {
+        "appliesTo": [],
+        "beginRange": "200000000000",
+        "description": "$0.35 per million Amazon SQS FIFO requests in Tier3 in US East (N Virginia)",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.0000003500"
+        },
+        "rateCode": "624ZQ7K46KHFAD9Y.JRTCKXETXF.27HCEGFCXT",
+        "unit": "Requests"
+       },
+       "624ZQ7K46KHFAD9Y.JRTCKXETXF.9JVYQWEJJY": {
+        "appliesTo": [],
+        "beginRange": "100000000000",
+        "description": "$0.40 per million Amazon SQS FIFO requests in Tier2 in US East (N Virginia)",
+        "endRange": "200000000000",
+        "pricePerUnit": {
+         "USD": "0.0000004000"
+        },
+        "rateCode": "624ZQ7K46KHFAD9Y.JRTCKXETXF.9JVYQWEJJY",
+        "unit": "Requests"
+       },
+       "624ZQ7K46KHFAD9Y.JRTCKXETXF.VXGXCWQKTY": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$0.50 per million Amazon SQS FIFO requests in Tier1 in US East (N Virginia)",
+        "endRange": "100000000000",
+        "pricePerUnit": {
+         "USD": "0.0000005000"
+        },
+        "rateCode": "624ZQ7K46KHFAD9Y.JRTCKXETXF.VXGXCWQKTY",
+        "unit": "Requests"
+       }
+      },
+      "sku": "624ZQ7K46KHFAD9Y",
+      "termAttributes": {}
+     }
+    }
+   }
+  }
+ ],
+ "AWSSecretsManager": [
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "",
+     "usagetype": "USE1-AWSSecretsManager-Secrets"
+    }
+   },
+   "publicationDate": "2026-12-10T17:54:28Z",
+   "terms": {
+    "OnDemand": {
+     "BJ3PQ9BYGU6P632F.JRTCKXETXF": {
+      "effectiveDate": "2026-11-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "BJ3PQ9BYGU6P632F.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$0.40 per Secret",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.4000000000"
+        },
+        "rateCode": "BJ3PQ9BYGU6P632F.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "Secrets"
+       }
+      },
+      "sku": "BJ3PQ9BYGU6P632F",
+      "termAttributes": {}
+     }
+    }
+   }
+  }
+ ],
+ "AmazonApiGateway": [
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "ApiGatewayRequest",
+     "usagetype": "USE1-ApiGatewayRequest"
+    }
+   },
+   "publicationDate": "2026-12-10T17:54:45Z",
+   "terms": {
+    "OnDemand": {
+     "KKDZ3TFSXUSMCZ3A.JRTCKXETXF": {
+      "effectiveDate": "2026-11-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "KKDZ3TFSXUSMCZ3A.JRTCKXETXF.DRE2JBTXBV": {
+        "appliesTo": [],
+        "beginRange": "333000000",
+        "description": "$2.80/million requests - next 667 million requests/month",
+        "endRange": "1000000000",
+        "pricePerUnit": {
+         "USD": "0.0000028000"
+        },
+        "rateCode": "KKDZ3TFSXUSMCZ3A.JRTCKXETXF.DRE2JBTXBV",
+        "unit": "Requests"
+       },
+       "KKDZ3TFSXUSMCZ3A.JRTCKXETXF.J4SY3H5SUC": {
+        "appliesTo": [],
+        "beginRange": "1000000000",
+        "description": "$2.38/million requests - next 19 billion requests/month",
+        "endRange": "20000000000",
+        "pricePerUnit": {
+         "USD": "0.0000023800"
+        },
+        "rateCode": "KKDZ3TFSXUSMCZ3A.JRTCKXETXF.J4SY3H5SUC",
+        "unit": "Requests"
+       },
+       "KKDZ3TFSXUSMCZ3A.JRTCKXETXF.KVC36CKCEW": {
+        "appliesTo": [],
+        "beginRange": "20000000000",
+        "description": "$1.51/million requests - over 20 billion requests/month",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.0000015100"
+        },
+        "rateCode": "KKDZ3TFSXUSMCZ3A.JRTCKXETXF.KVC36CKCEW",
+        "unit": "Requests"
+       },
+       "KKDZ3TFSXUSMCZ3A.JRTCKXETXF.QS4VQ8N7FD": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$3.50/million requests - first 333 million requests/month",
+        "endRange": "333000000",
+        "pricePerUnit": {
+         "USD": "0.0000035000"
+        },
+        "rateCode": "KKDZ3TFSXUSMCZ3A.JRTCKXETXF.QS4VQ8N7FD",
+        "unit": "Requests"
+       }
+      },
+      "sku": "KKDZ3TFSXUSMCZ3A",
+      "termAttributes": {}
+     }
+    }
+   }
+  },
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "ApiGatewayHttpApi",
+     "usagetype": "USE1-ApiGatewayHttpRequest"
+    }
+   },
+   "publicationDate": "2026-12-10T17:54:45Z",
+   "terms": {
+    "OnDemand": {
+     "FC2TWT2UEPTBKVBX.JRTCKXETXF": {
+      "effectiveDate": "2026-11-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "FC2TWT2UEPTBKVBX.JRTCKXETXF.9NXBCPDZYR": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$1/million requests - API Gateway HTTP API (first 300 million)",
+        "endRange": "300000000",
+        "pricePerUnit": {
+         "USD": "0.0000010000"
+        },
+        "rateCode": "FC2TWT2UEPTBKVBX.JRTCKXETXF.9NXBCPDZYR",
+        "unit": "Requests"
+       },
+       "FC2TWT2UEPTBKVBX.JRTCKXETXF.Y5DREYKEMT": {
+        "appliesTo": [],
+        "beginRange": "300000000",
+        "description": "$0.9/million requests - API Gateway HTTP API (more than 300 million)",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.0000009000"
+        },
+        "rateCode": "FC2TWT2UEPTBKVBX.JRTCKXETXF.Y5DREYKEMT",
+        "unit": "Requests"
+       }
+      },
+      "sku": "FC2TWT2UEPTBKVBX",
+      "termAttributes": {}
+     }
+    }
+   }
+  }
+ ],
+ "AmazonAthena": [
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "",
+     "usagetype": "USE1-DataScannedInTB"
+    }
+   },
+   "publicationDate": "2026-12-01T16:03:06Z",
+   "terms": {
+    "OnDemand": {
+     "B6WHE3FUNCDQVVX4.JRTCKXETXF": {
+      "effectiveDate": "2026-11-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "B6WHE3FUNCDQVVX4.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "5.00 USD per Terabytes for DataScannedInTB in US East (N. Virginia)",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "5.0000000000"
+        },
+        "rateCode": "B6WHE3FUNCDQVVX4.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "Terabytes"
+       }
+      },
+      "sku": "B6WHE3FUNCDQVVX4",
+      "termAttributes": {}
+     }
+    }
+   }
+  }
+ ],
+ "AmazonCloudFront": [
+  {
+   "product": {
+    "attributes": {
+     "operation": "",
+     "usagetype": "US-DataTransfer-Out-Bytes"
+    }
+   },
+   "publicationDate": "2026-12-18T17:53:04Z",
+   "terms": {
+    "OnDemand": {
+     "GV2WFGX37Q9PDSHF.JRTCKXETXF": {
+      "effectiveDate": "2026-12-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "GV2WFGX37Q9PDSHF.JRTCKXETXF.3B9CK5AZ6J": {
+        "appliesTo": [],
+        "beginRange": "512000",
+        "description": "$0.030 per GB - next 524 TB / month data transfer out",
+        "endRange": "1048576",
+        "pricePerUnit": {
+         "USD": "0.0300000000"
+        },
+        "rateCode": "GV2WFGX37Q9PDSHF.JRTCKXETXF.3B9CK5AZ6J",
+        "unit": "GB"
+       },
+       "GV2WFGX37Q9PDSHF.JRTCKXETXF.AZ7GJS7NVF": {
+        "appliesTo": [],
+        "beginRange": "153600",
+        "description": "$0.040 per GB - next 350 TB / month data transfer out",
+        "endRange": "512000",
+        "pricePerUnit": {
+         "USD": "0.0400000000"
+        },
+        "rateCode": "GV2WFGX37Q9PDSHF.JRTCKXETXF.AZ7GJS7NVF",
+        "unit": "GB"
+       },
+       "GV2WFGX37Q9PDSHF.JRTCKXETXF.N9EW5UVVPA": {
+        "appliesTo": [],
+        "beginRange": "51200",
+        "description": "$0.060 per GB - next 100 TB / month data transfer out",
+        "endRange": "153600",
+        "pricePerUnit": {
+         "USD": "0.0600000000"
+        },
+        "rateCode": "GV2WFGX37Q9PDSHF.JRTCKXETXF.N9EW5UVVPA",
+        "unit": "GB"
+       },
+       "GV2WFGX37Q9PDSHF.JRTCKXETXF.Q3Z75P77EN": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$0.085 per GB - first 10 TB / month data transfer out",
+        "endRange": "10240",
+        "pricePerUnit": {
+         "USD": "0.0850000000"
+        },
+        "rateCode": "GV2WFGX37Q9PDSHF.JRTCKXETXF.Q3Z75P77EN",
+        "unit": "GB"
+       },
+       "GV2WFGX37Q9PDSHF.JRTCKXETXF.RBMR72YW69": {
+        "appliesTo": [],
+        "beginRange": "1048576",
+        "description": "$0.025 per GB - next 4 PB / month data transfer out",
+        "endRange": "5242880",
+        "pricePerUnit": {
+         "USD": "0.0250000000"
+        },
+        "rateCode": "GV2WFGX37Q9PDSHF.JRTCKXETXF.RBMR72YW69",
+        "unit": "GB"
+       },
+       "GV2WFGX37Q9PDSHF.JRTCKXETXF.SW9U2ZKBYX": {
+        "appliesTo": [],
+        "beginRange": "5242880",
+        "description": "$0.020 per GB - data transfer out / month over 5 PB",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.0200000000"
+        },
+        "rateCode": "GV2WFGX37Q9PDSHF.JRTCKXETXF.SW9U2ZKBYX",
+        "unit": "GB"
+       },
+       "GV2WFGX37Q9PDSHF.JRTCKXETXF.VF6T3GAUKQ": {
+        "appliesTo": [],
+        "beginRange": "10240",
+        "description": "$0.080 per GB - next 40 TB / month data transfer out",
+        "endRange": "51200",
+        "pricePerUnit": {
+         "USD": "0.0800000000"
+        },
+        "rateCode": "GV2WFGX37Q9PDSHF.JRTCKXETXF.VF6T3GAUKQ",
+        "unit": "GB"
+       }
+      },
+      "sku": "GV2WFGX37Q9PDSHF",
+      "termAttributes": {}
+     }
+    }
+   }
+  },
+  {
+   "product": {
+    "attributes": {
+     "location": "United States",
+     "operation": "",
+     "usagetype": "US-Requests-Tier2-HTTPS"
+    }
+   },
+   "publicationDate": "2026-12-18T17:53:04Z",
+   "terms": {
+    "OnDemand": {
+     "NPFD6SEH9MXS8M4J.JRTCKXETXF": {
+      "effectiveDate": "2026-12-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "NPFD6SEH9MXS8M4J.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$0.0100 per 10,000 HTTPS Requests",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.0000010000"
+        },
+        "rateCode": "NPFD6SEH9MXS8M4J.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "Requests"
+       }
+      },
+      "sku": "NPFD6SEH9MXS8M4J",
+      "termAttributes": {}
+     }
+    }
+   }
+  }
+ ],
+ "AmazonCloudWatch": [
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "PutLogEvents",
+     "usagetype": "DataProcessing-Bytes"
+    }
+   },
+   "publicationDate": "2026-12-17T17:17:58Z",
+   "terms": {
+    "OnDemand": {
+     "96K55R2PV3ZZZ3AM.JRTCKXETXF": {
+      "effectiveDate": "2026-12-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "96K55R2PV3ZZZ3AM.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$0.50 per GB custom log data ingested in Standard log class - US East (Northern Virginia)",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.5000000000"
+        },
+        "rateCode": "96K55R2PV3ZZZ3AM.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "GB"
+       }
+      },
+      "sku": "96K55R2PV3ZZZ3AM",
+      "termAttributes": {}
+     }
+    }
+   }
+  },
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "",
+     "usagetype": "CW:AlarmMonitorUsage"
+    }
+   },
+   "publicationDate": "2026-12-17T17:17:58Z",
+   "terms": {
+    "OnDemand": {
+     "EVETVUGEN3MUTMXM.JRTCKXETXF": {
+      "effectiveDate": "2026-12-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "EVETVUGEN3MUTMXM.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$0.10 per alarm metric month (standard resolution) - US East (Northern Virginia)",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.1000000000"
+        },
+        "rateCode": "EVETVUGEN3MUTMXM.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "Alarms"
+       }
+      },
+      "sku": "EVETVUGEN3MUTMXM",
+      "termAttributes": {}
+     }
+    }
+   }
+  },
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "",
+     "usagetype": "CW:MetricMonitorUsage"
+    }
+   },
+   "publicationDate": "2026-12-17T17:17:58Z",
+   "terms": {
+    "OnDemand": {
+     "KG586CTNGQ4VRZKZ.JRTCKXETXF": {
+      "effectiveDate": "2026-12-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "KG586CTNGQ4VRZKZ.JRTCKXETXF.95SDKRWVHH": {
+        "appliesTo": [],
+        "beginRange": "250000",
+        "description": "$0.05 per metric-month for the next 750,000 metrics - US East (Northern Virginia)",
+        "endRange": "1000000",
+        "pricePerUnit": {
+         "USD": "0.0500000000"
+        },
+        "rateCode": "KG586CTNGQ4VRZKZ.JRTCKXETXF.95SDKRWVHH",
+        "unit": "Metrics"
+       },
+       "KG586CTNGQ4VRZKZ.JRTCKXETXF.A6VD9GXV7W": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$0.30 per metric-month for the first 10,000 metrics - US East (Northern Virginia)",
+        "endRange": "10000",
+        "pricePerUnit": {
+         "USD": "0.3000000000"
+        },
+        "rateCode": "KG586CTNGQ4VRZKZ.JRTCKXETXF.A6VD9GXV7W",
+        "unit": "Metrics"
+       },
+       "KG586CTNGQ4VRZKZ.JRTCKXETXF.FG3KHZ79QN": {
+        "appliesTo": [],
+        "beginRange": "10000",
+        "description": "$0.10 per metric-month for the next 240,000 metrics - US East (Northern Virginia)",
+        "endRange": "250000",
+        "pricePerUnit": {
+         "USD": "0.1000000000"
+        },
+        "rateCode": "KG586CTNGQ4VRZKZ.JRTCKXETXF.FG3KHZ79QN",
+        "unit": "Metrics"
+       },
+       "KG586CTNGQ4VRZKZ.JRTCKXETXF.VNJQCFJPS4": {
+        "appliesTo": [],
+        "beginRange": "1000000",
+        "description": "$0.02 per metric-month  for over 1,000,000 metrics - US East (Northern Virginia)",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.0200000000"
+        },
+        "rateCode": "KG586CTNGQ4VRZKZ.JRTCKXETXF.VNJQCFJPS4",
+        "unit": "Metrics"
+       }
+      },
+      "sku": "KG586CTNGQ4VRZKZ",
+      "termAttributes": {}
+     }
+    }
+   }
+  }
+ ],
+ "AmazonDynamoDB": [
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "",
+     "usagetype": "TimedStorage-ByteHrs"
+    }
+   },
+   "publicationDate": "2026-12-10T17:54:51Z",
+   "terms": {
+    "OnDemand": {
+     "F3E2EDSYC6ZNW7XP.JRTCKXETXF": {
+      "effectiveDate": "2026-11-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "F3E2EDSYC6ZNW7XP.JRTCKXETXF.G2A93NZ7DT": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$0.00 per GB-Month of storage for first 25 free GB-Months",
+        "endRange": "25",
+        "pricePerUnit": {
+         "USD": "0.0000000000"
+        },
+        "rateCode": "F3E2EDSYC6ZNW7XP.JRTCKXETXF.G2A93NZ7DT",
+        "unit": "GB-Mo"
+       },
+       "F3E2EDSYC6ZNW7XP.JRTCKXETXF.VYAP54KATQ": {
+        "appliesTo": [],
+        "beginRange": "25",
+        "description": "$0.25 per GB-Month of storage used beyond first 25 free GB-Months",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.2500000000"
+        },
+        "rateCode": "F3E2EDSYC6ZNW7XP.JRTCKXETXF.VYAP54KATQ",
+        "unit": "GB-Mo"
+       }
+      },
+      "sku": "F3E2EDSYC6ZNW7XP",
+      "termAttributes": {}
+     }
+    }
+   }
+  },
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "PayPerRequestThroughput",
+     "usagetype": "WriteRequestUnits"
+    }
+   },
+   "publicationDate": "2026-12-10T17:54:51Z",
+   "terms": {
+    "OnDemand": {
+     "FGXVD96DKJMUASY3.JRTCKXETXF": {
+      "effectiveDate": "2026-11-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "FGXVD96DKJMUASY3.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$0.625 per million write request units (N. Virginia)",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.0000006250"
+        },
+        "rateCode": "FGXVD96DKJMUASY3.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "WriteRequestUnits"
+       }
+      },
+      "sku": "FGXVD96DKJMUASY3",
+      "termAttributes": {}
+     }
+    }
+   }
+  },
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "PayPerRequestThroughput",
+     "usagetype": "ReadRequestUnits"
+    }
+   },
+   "publicationDate": "2026-12-10T17:54:51Z",
+   "terms": {
+    "OnDemand": {
+     "4W4ZMC46EHE8XTTZ.JRTCKXETXF": {
+      "effectiveDate": "2026-11-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "4W4ZMC46EHE8XTTZ.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$0.125 per million read request units (N. Virginia)",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.0000001250"
+        },
+        "rateCode": "4W4ZMC46EHE8XTTZ.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "ReadRequestUnits"
+       }
+      },
+      "sku": "4W4ZMC46EHE8XTTZ",
+      "termAttributes": {}
+     }
+    }
+   }
+  }
+ ],
+ "AmazonEC2": [
+  {
+   "product": {
+    "attributes": {
+     "instanceType": "m5.large",
+     "location": "US East (N. Virginia)",
+     "operation": "RunInstances",
+     "usagetype": "BoxUsage:m5.large"
+    }
+   },
+   "publicationDate": "2026-12-24T17:23:08Z",
+   "terms": {
+    "OnDemand": {
+     "6C86BEPQVG73ZGGR.JRTCKXETXF": {
+      "effectiveDate": "2026-12-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "6C86BEPQVG73ZGGR.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$0.096 per On Demand Linux m5.large Instance Hour",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.0960000000"
+        },
+        "rateCode": "6C86BEPQVG73ZGGR.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "Hrs"
+       }
+      },
+      "sku": "6C86BEPQVG73ZGGR",
+      "termAttributes": {}
+     }
+    }
+   }
+  },
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "NatGateway",
+     "usagetype": "NatGateway-Hours"
+    }
+   },
+   "publicationDate": "2026-12-24T17:23:08Z",
+   "terms": {
+    "OnDemand": {
+     "M2YSHUBETB3JX4M4.JRTCKXETXF": {
+      "effectiveDate": "2026-12-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "M2YSHUBETB3JX4M4.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$0.045 per NAT Gateway Hour",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.0450000000"
+        },
+        "rateCode": "M2YSHUBETB3JX4M4.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "Hrs"
+       }
+      },
+      "sku": "M2YSHUBETB3JX4M4",
+      "termAttributes": {}
+     }
+    }
+   }
+  },
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "NatGateway",
+     "usagetype": "NatGateway-Bytes"
+    }
+   },
+   "publicationDate": "2026-12-24T17:23:08Z",
+   "terms": {
+    "OnDemand": {
+     "59S5R83GFPUAGVR5.JRTCKXETXF": {
+      "effectiveDate": "2026-12-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "59S5R83GFPUAGVR5.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$0.045 per GB Data Processed by NAT Gateways",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.0450000000"
+        },
+        "rateCode": "59S5R83GFPUAGVR5.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "GB"
+       }
+      },
+      "sku": "59S5R83GFPUAGVR5",
+      "termAttributes": {}
+     }
+    }
+   }
+  }
+ ],
+ "AmazonECS": [
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "",
+     "usagetype": "USE1-Fargate-vCPU-Hours:perCPU"
+    }
+   },
+   "publicationDate": "2026-12-10T17:55:00Z",
+   "terms": {
+    "OnDemand": {
+     "8CESGAFWKAJ98PME.JRTCKXETXF": {
+      "effectiveDate": "2026-11-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "8CESGAFWKAJ98PME.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "AWS Fargate - vCPU - US East (N.Virginia)",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.0404800000"
+        },
+        "rateCode": "8CESGAFWKAJ98PME.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "hours"
+       }
+      },
+      "sku": "8CESGAFWKAJ98PME",
+      "termAttributes": {}
+     }
+    }
+   }
+  },
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "",
+     "usagetype": "USE1-Fargate-GB-Hours"
+    }
+   },
+   "publicationDate": "2026-12-10T17:55:00Z",
+   "terms": {
+    "OnDemand": {
+     "PBZNQUSEXZUC34C9.JRTCKXETXF": {
+      "effectiveDate": "2026-11-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "PBZNQUSEXZUC34C9.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "AWS Fargate - Memory  - US East (N.Virginia)",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.0044450000"
+        },
+        "rateCode": "PBZNQUSEXZUC34C9.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "hours"
+       }
+      },
+      "sku": "PBZNQUSEXZUC34C9",
+      "termAttributes": {}
+     }
+    }
+   }
+  }
+ ],
+ "AmazonEKS": [
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "CreateOperation",
+     "usagetype": "USE1-AmazonEKS-Hours:perCluster"
+    }
+   },
+   "publicationDate": "2026-12-15T23:10:41Z",
+   "terms": {
+    "OnDemand": {
+     "ZYWMR684YSMFHWEU.JRTCKXETXF": {
+      "effectiveDate": "2026-12-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "ZYWMR684YSMFHWEU.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "Amazon EKS cluster usage in US East (N. Virginia)",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.1000000000"
+        },
+        "rateCode": "ZYWMR684YSMFHWEU.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "Hours"
+       }
+      },
+      "sku": "ZYWMR684YSMFHWEU",
+      "termAttributes": {}
+     }
+    }
+   }
+  }
+ ],
+ "AmazonES": [
+  {
+   "product": {
+    "attributes": {
+     "instanceType": "r6g.large.search",
+     "location": "US East (N. Virginia)",
+     "operation": "ESDomain",
+     "usagetype": "ESInstance:r6g.large"
+    }
+   },
+   "publicationDate": "2026-12-10T17:55:08Z",
+   "terms": {
+    "OnDemand": {
+     "APHEN34B6RXZBBJB.JRTCKXETXF": {
+      "effectiveDate": "2026-12-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "APHEN34B6RXZBBJB.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$0.167 per r6g.large.search instance hour (or partial hour)",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.1670000000"
+        },
+        "rateCode": "APHEN34B6RXZBBJB.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "Hrs"
+       }
+      },
+      "sku": "APHEN34B6RXZBBJB",
+      "termAttributes": {}
+     }
+    }
+   }
+  },
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "ESDomain",
+     "usagetype": "ES:GP3-Storage"
+    }
+   },
+   "publicationDate": "2026-12-10T17:55:08Z",
+   "terms": {
+    "OnDemand": {
+     "AN2E76YS3ZUMQAES.JRTCKXETXF": {
+      "effectiveDate": "2026-12-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "AN2E76YS3ZUMQAES.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "USD 0.122/GB-month provisioned gp3 storage",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.1220000000"
+        },
+        "rateCode": "AN2E76YS3ZUMQAES.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "GB-Mo"
+       }
+      },
+      "sku": "AN2E76YS3ZUMQAES",
+      "termAttributes": {}
+     }
+    }
+   }
+  }
+ ],
+ "AmazonElastiCache": [
+  {
+   "product": {
+    "attributes": {
+     "cacheEngine": "Valkey",
+     "instanceType": "cache.r6g.large",
+     "location": "US East (N. Virginia)",
+     "operation": "CreateCacheCluster:Valkey",
+     "usagetype": "NodeUsage:cache.r6g.large"
+    }
+   },
+   "publicationDate": "2026-12-24T22:12:32Z",
+   "terms": {
+    "OnDemand": {
+     "RV2VBCDBY8RZE2WZ.JRTCKXETXF": {
+      "effectiveDate": "2026-12-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "RV2VBCDBY8RZE2WZ.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$0.1648 per Memory optimized r6g.large node hour running Valkey",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.1648000000"
+        },
+        "rateCode": "RV2VBCDBY8RZE2WZ.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "Hrs"
+       }
+      },
+      "sku": "RV2VBCDBY8RZE2WZ",
+      "termAttributes": {}
+     }
+    }
+   }
+  }
+ ],
+ "AmazonKinesis": [
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "shardHourStorage",
+     "usagetype": "Storage-ShardHour"
+    }
+   },
+   "publicationDate": "2026-12-10T17:55:17Z",
+   "terms": {
+    "OnDemand": {
+     "7RXVY4V5SG8NQC38.JRTCKXETXF": {
+      "effectiveDate": "2026-11-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "7RXVY4V5SG8NQC38.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$0.015 per provisioned shard-hour",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.0150000000"
+        },
+        "rateCode": "7RXVY4V5SG8NQC38.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "ShardHour"
+       }
+      },
+      "sku": "7RXVY4V5SG8NQC38",
+      "termAttributes": {}
+     }
+    }
+   }
+  },
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "PutRequest",
+     "usagetype": "PutRequestPayloadUnits"
+    }
+   },
+   "publicationDate": "2026-12-10T17:55:17Z",
+   "terms": {
+    "OnDemand": {
+     "MAFXKQJ2YAQM6UDY.JRTCKXETXF": {
+      "effectiveDate": "2026-11-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "MAFXKQJ2YAQM6UDY.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$0.014 per 1 million payload units",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.0000000140"
+        },
+        "rateCode": "MAFXKQJ2YAQM6UDY.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "PutRequest"
+       }
+      },
+      "sku": "MAFXKQJ2YAQM6UDY",
+      "termAttributes": {}
+     }
+    }
+   }
+  }
+ ],
+ "AmazonKinesisFirehose": [
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "PutRecordBatch",
+     "usagetype": "USE1-BilledBytes"
+    }
+   },
+   "publicationDate": "2026-12-10T17:55:20Z",
+   "terms": {
+    "OnDemand": {
+     "B674W3KVY282C9AV.JRTCKXETXF": {
+      "effectiveDate": "2026-11-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "B674W3KVY282C9AV.JRTCKXETXF.HK3AFRJD7J": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "Tier 1 $0.029 per GB of data ingested",
+        "endRange": "512000",
+        "pricePerUnit": {
+         "USD": "0.0290000000"
+        },
+        "rateCode": "B674W3KVY282C9AV.JRTCKXETXF.HK3AFRJD7J",
+        "unit": "GB"
+       },
+       "B674W3KVY282C9AV.JRTCKXETXF.PERGK9UASF": {
+        "appliesTo": [],
+        "beginRange": "2048000",
+        "description": "Tier 3 $0.020 per GB of data ingested",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.0200000000"
+        },
+        "rateCode": "B674W3KVY282C9AV.JRTCKXETXF.PERGK9UASF",
+        "unit": "GB"
+       },
+       "B674W3KVY282C9AV.JRTCKXETXF.UWBZ2JUKT9": {
+        "appliesTo": [],
+        "beginRange": "512000",
+        "description": "Tier 2 $0.025 per GB of data ingested",
+        "endRange": "2048000",
+        "pricePerUnit": {
+         "USD": "0.0250000000"
+        },
+        "rateCode": "B674W3KVY282C9AV.JRTCKXETXF.UWBZ2JUKT9",
+        "unit": "GB"
+       }
+      },
+      "sku": "B674W3KVY282C9AV",
+      "termAttributes": {}
+     }
+    }
+   }
+  }
+ ],
+ "AmazonRDS": [
+  {
+   "product": {
+    "attributes": {
+     "databaseEngine": "Aurora PostgreSQL",
+     "instanceType": "db.r6g.large",
+     "location": "US East (N. Virginia)",
+     "operation": "CreateDBInstance:0021",
+     "usagetype": "InstanceUsage:db.r6g.large"
+    }
+   },
+   "publicationDate": "2026-12-18T17:57:24Z",
+   "terms": {
+    "OnDemand": {
+     "4U9P9G87PY8QVQH5.JRTCKXETXF": {
+      "effectiveDate": "2026-12-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "4U9P9G87PY8QVQH5.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$ 0.26 per RDS db.r6g.large Single-AZ instance hour (or partial hour) running Aurora PostgreSQL",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.2600000000"
+        },
+        "rateCode": "4U9P9G87PY8QVQH5.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "Hrs"
+       }
+      },
+      "sku": "4U9P9G87PY8QVQH5",
+      "termAttributes": {}
+     }
+    }
+   }
+  },
+  {
+   "product": {
+    "attributes": {
+     "databaseEngine": "Aurora PostgreSQL",
+     "location": "US East (N. Virginia)",
+     "operation": "CreateDBInstance:0021",
+     "usagetype": "Aurora:StorageUsage"
+    }
+   },
+   "publicationDate": "2026-12-18T17:57:24Z",
+   "terms": {
+    "OnDemand": {
+     "7GYUVAA992PFJPCB.JRTCKXETXF": {
+      "effectiveDate": "2026-12-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "7GYUVAA992PFJPCB.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$0.10 per GB-month of consumed storage (Aurora PostgreSQL)",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.1000000000"
+        },
+        "rateCode": "7GYUVAA992PFJPCB.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "GB-Mo"
+       }
+      },
+      "sku": "7GYUVAA992PFJPCB",
+      "termAttributes": {}
+     }
+    }
+   }
+  },
+  {
+   "product": {
+    "attributes": {
+     "databaseEngine": "Aurora PostgreSQL",
+     "location": "US East (N. Virginia)",
+     "operation": "CreateDBInstance:0021",
+     "usagetype": "Aurora:StorageIOUsage"
+    }
+   },
+   "publicationDate": "2026-12-18T17:57:24Z",
+   "terms": {
+    "OnDemand": {
+     "7JDSZP38DMKT9B86.JRTCKXETXF": {
+      "effectiveDate": "2026-12-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "7JDSZP38DMKT9B86.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$0.20 per 1 million I/O requests (Aurora PostgreSQL)",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.0000002000"
+        },
+        "rateCode": "7JDSZP38DMKT9B86.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "IOs"
+       }
+      },
+      "sku": "7JDSZP38DMKT9B86",
+      "termAttributes": {}
+     }
+    }
+   }
+  },
+  {
+   "product": {
+    "attributes": {
+     "databaseEngine": "PostgreSQL",
+     "instanceType": "db.r6g.large",
+     "location": "US East (N. Virginia)",
+     "operation": "CreateDBInstance:0014",
+     "usagetype": "InstanceUsage:db.r6g.large"
+    }
+   },
+   "publicationDate": "2026-12-18T17:57:24Z",
+   "terms": {
+    "OnDemand": {
+     "C4ERBAHB6DJ9BCDR.JRTCKXETXF": {
+      "effectiveDate": "2026-12-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "C4ERBAHB6DJ9BCDR.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$ 0.225 per RDS db.r6g.large Single-AZ instance hour (or partial hour) running PostgreSQL",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.2250000000"
+        },
+        "rateCode": "C4ERBAHB6DJ9BCDR.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "Hrs"
+       }
+      },
+      "sku": "C4ERBAHB6DJ9BCDR",
+      "termAttributes": {}
+     }
+    }
+   }
+  },
+  {
+   "product": {
+    "attributes": {
+     "databaseEngine": "PostgreSQL",
+     "instanceType": "db.r6g.large",
+     "location": "US East (N. Virginia)",
+     "operation": "CreateDBInstance:0014",
+     "usagetype": "Multi-AZUsage:db.r6g.large"
+    }
+   },
+   "publicationDate": "2026-12-18T17:57:24Z",
+   "terms": {
+    "OnDemand": {
+     "KCDKC3Q4QN7WUZWA.JRTCKXETXF": {
+      "effectiveDate": "2026-12-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "KCDKC3Q4QN7WUZWA.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$ 0.45 per RDS db.r6g.large Multi-AZ instance hour (or partial hour) running PostgreSQL",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.4500000000"
+        },
+        "rateCode": "KCDKC3Q4QN7WUZWA.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "Hrs"
+       }
+      },
+      "sku": "KCDKC3Q4QN7WUZWA",
+      "termAttributes": {}
+     }
+    }
+   }
+  },
+  {
+   "product": {
+    "attributes": {
+     "databaseEngine": "PostgreSQL",
+     "location": "US East (N. Virginia)",
+     "operation": "CreateDBInstance:0014",
+     "usagetype": "RDS:GP3-Storage"
+    }
+   },
+   "publicationDate": "2026-12-18T17:57:24Z",
+   "terms": {
+    "OnDemand": {
+     "KYVYY29G957PKY3B.JRTCKXETXF": {
+      "effectiveDate": "2026-12-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "KYVYY29G957PKY3B.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$0.115 per GB-month of provisioned GP3 storage running PostgreSQL",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.1150000000"
+        },
+        "rateCode": "KYVYY29G957PKY3B.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "GB-Mo"
+       }
+      },
+      "sku": "KYVYY29G957PKY3B",
+      "termAttributes": {}
+     }
+    }
+   }
+  },
+  {
+   "product": {
+    "attributes": {
+     "databaseEngine": "PostgreSQL",
+     "location": "US East (N. Virginia)",
+     "operation": "CreateDBInstance:0014",
+     "usagetype": "RDS:Multi-AZ-GP3-Storage"
+    }
+   },
+   "publicationDate": "2026-12-18T17:57:24Z",
+   "terms": {
+    "OnDemand": {
+     "J7S7KD4WFDNQWKNX.JRTCKXETXF": {
+      "effectiveDate": "2026-12-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "J7S7KD4WFDNQWKNX.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$0.23 per GB-month of provisioned GP3 storage for Multi-AZ deployments running PostgreSQL",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.2300000000"
+        },
+        "rateCode": "J7S7KD4WFDNQWKNX.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "GB-Mo"
+       }
+      },
+      "sku": "J7S7KD4WFDNQWKNX",
+      "termAttributes": {}
+     }
+    }
+   }
+  }
+ ],
+ "AmazonS3": [
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "",
+     "usagetype": "TimedStorage-ByteHrs"
+    }
+   },
+   "publicationDate": "2026-12-14T23:07:27Z",
+   "terms": {
+    "OnDemand": {
+     "WP9ANXZGBYYSGJEA.JRTCKXETXF": {
+      "effectiveDate": "2026-12-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "WP9ANXZGBYYSGJEA.JRTCKXETXF.D42MF2PVJS": {
+        "appliesTo": [],
+        "beginRange": "51200",
+        "description": "$0.022 per GB - next 450 TB / month of storage used",
+        "endRange": "512000",
+        "pricePerUnit": {
+         "USD": "0.0220000000"
+        },
+        "rateCode": "WP9ANXZGBYYSGJEA.JRTCKXETXF.D42MF2PVJS",
+        "unit": "GB-Mo"
+       },
+       "WP9ANXZGBYYSGJEA.JRTCKXETXF.PGHJ3S3EYE": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$0.023 per GB - first 50 TB / month of storage used",
+        "endRange": "51200",
+        "pricePerUnit": {
+         "USD": "0.0230000000"
+        },
+        "rateCode": "WP9ANXZGBYYSGJEA.JRTCKXETXF.PGHJ3S3EYE",
+        "unit": "GB-Mo"
+       },
+       "WP9ANXZGBYYSGJEA.JRTCKXETXF.PXJDJ3YRG3": {
+        "appliesTo": [],
+        "beginRange": "512000",
+        "description": "$0.021 per GB - storage used / month over 500 TB",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.0210000000"
+        },
+        "rateCode": "WP9ANXZGBYYSGJEA.JRTCKXETXF.PXJDJ3YRG3",
+        "unit": "GB-Mo"
+       }
+      },
+      "sku": "WP9ANXZGBYYSGJEA",
+      "termAttributes": {}
+     }
+    }
+   }
+  },
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "",
+     "usagetype": "Requests-Tier1"
+    }
+   },
+   "publicationDate": "2026-12-14T23:07:27Z",
+   "terms": {
+    "OnDemand": {
+     "E9YHNFENF4XQBZR6.JRTCKXETXF": {
+      "effectiveDate": "2026-12-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "E9YHNFENF4XQBZR6.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$0.005 per 1,000 PUT, COPY, POST, or LIST requests",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.0000050000"
+        },
+        "rateCode": "E9YHNFENF4XQBZR6.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "Requests"
+       }
+      },
+      "sku": "E9YHNFENF4XQBZR6",
+      "termAttributes": {}
+     }
+    }
+   }
+  }
+ ],
+ "AmazonSNS": [
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "",
+     "usagetype": "Requests-Tier1"
+    }
+   },
+   "publicationDate": "2026-12-15T16:41:32Z",
+   "terms": {
+    "OnDemand": {
+     "QDX8G2WMY9NPXXPG.JRTCKXETXF": {
+      "effectiveDate": "2026-12-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "QDX8G2WMY9NPXXPG.JRTCKXETXF.SB2VSFF4TP": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "First 1,000,000 Amazon SNS API Requests per month are free",
+        "endRange": "1000000",
+        "pricePerUnit": {
+         "USD": "0.0000000000"
+        },
+        "rateCode": "QDX8G2WMY9NPXXPG.JRTCKXETXF.SB2VSFF4TP",
+        "unit": "Requests"
+       },
+       "QDX8G2WMY9NPXXPG.JRTCKXETXF.VNJQCFJPS4": {
+        "appliesTo": [],
+        "beginRange": "1000000",
+        "description": "$0.50 per 1,000,000 Amazon SNS API Requests per month thereafter",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.0000005000"
+        },
+        "rateCode": "QDX8G2WMY9NPXXPG.JRTCKXETXF.VNJQCFJPS4",
+        "unit": "Requests"
+       }
+      },
+      "sku": "QDX8G2WMY9NPXXPG",
+      "termAttributes": {}
+     }
+    }
+   }
+  }
+ ],
+ "AmazonSageMaker": [
+  {
+   "product": {
+    "attributes": {
+     "instanceType": "ml.c5.large-Hosting",
+     "location": "US East (N. Virginia)",
+     "operation": "RunInstance",
+     "usagetype": "USE1-Host:ml.c5.large"
+    }
+   },
+   "publicationDate": "2026-12-25T04:39:46Z",
+   "terms": {
+    "OnDemand": {
+     "U4MU46G3F7B48Q9M.JRTCKXETXF": {
+      "effectiveDate": "2026-12-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "U4MU46G3F7B48Q9M.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$0.102 per Hosting ml.c5.large hour in US East (N. Virginia)",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.1020000000"
+        },
+        "rateCode": "U4MU46G3F7B48Q9M.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "Hrs"
+       }
+      },
+      "sku": "U4MU46G3F7B48Q9M",
+      "termAttributes": {}
+     }
+    }
+   }
+  }
+ ],
+ "AmazonStates": [
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "",
+     "usagetype": "USE1-StateTransition"
+    }
+   },
+   "publicationDate": "2026-12-10T17:55:43Z",
+   "terms": {
+    "OnDemand": {
+     "5NX6NBD43SV57CH3.JRTCKXETXF": {
+      "effectiveDate": "2026-11-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "5NX6NBD43SV57CH3.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$0.000025 per state transition",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.0000250000"
+        },
+        "rateCode": "5NX6NBD43SV57CH3.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "StateTransitions"
+       }
+      },
+      "sku": "5NX6NBD43SV57CH3",
+      "termAttributes": {}
+     }
+    }
+   }
+  }
+ ],
+ "awskms": [
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "",
+     "usagetype": "us-east-1-KMS-Keys"
+    }
+   },
+   "publicationDate": "2026-12-10T17:55:52Z",
+   "terms": {
+    "OnDemand": {
+     "U553K98XGDXCYHWS.JRTCKXETXF": {
+      "effectiveDate": "2026-11-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "U553K98XGDXCYHWS.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$1 per customer managed KMS key version in US East (N. Virginia)",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "1.0000000000"
+        },
+        "rateCode": "U553K98XGDXCYHWS.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "Keys"
+       }
+      },
+      "sku": "U553K98XGDXCYHWS",
+      "termAttributes": {}
+     }
+    }
+   }
+  },
+  {
+   "product": {
+    "attributes": {
+     "location": "US East (N. Virginia)",
+     "operation": "",
+     "usagetype": "us-east-1-KMS-Requests"
+    }
+   },
+   "publicationDate": "2026-12-10T17:55:52Z",
+   "terms": {
+    "OnDemand": {
+     "MFEBZPX8NHM5FY7Z.JRTCKXETXF": {
+      "effectiveDate": "2026-11-01T00:00:00Z",
+      "offerTermCode": "JRTCKXETXF",
+      "priceDimensions": {
+       "MFEBZPX8NHM5FY7Z.JRTCKXETXF.6YS6EN2CT7": {
+        "appliesTo": [],
+        "beginRange": "0",
+        "description": "$0.03 per 10000 KMS requests in US East (N. Virginia)",
+        "endRange": "Inf",
+        "pricePerUnit": {
+         "USD": "0.0000030000"
+        },
+        "rateCode": "MFEBZPX8NHM5FY7Z.JRTCKXETXF.6YS6EN2CT7",
+        "unit": "Requests"
+       }
+      },
+      "sku": "MFEBZPX8NHM5FY7Z",
+      "termAttributes": {}
+     }
+    }
+   }
+  }
+ ]
 }

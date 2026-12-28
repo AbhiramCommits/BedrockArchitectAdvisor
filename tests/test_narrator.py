@@ -36,13 +36,13 @@ def _cost() -> CostEstimate:
     return CostEstimate(
         line_items=[
             ComponentCostLineItem(
-                aws_service="Amazon ECS Fargate", monthly_cost_usd=87.44, currency="USD"
+                aws_service="Amazon ECS Fargate", monthly_cost_usd=35.55, currency="USD"
             ),
             ComponentCostLineItem(
-                aws_service="Amazon Aurora PostgreSQL", monthly_cost_usd=292.56, currency="USD"
+                aws_service="Amazon Aurora PostgreSQL", monthly_cost_usd=207.20, currency="USD"
             ),
         ],
-        total_monthly_usd=380.00,
+        total_monthly_usd=242.75,
         currency="USD",
         confidence=CostConfidence.HIGH,
         unpriced_components=[],
@@ -56,12 +56,13 @@ def test_technical_writeup_renders_deterministic_markdown() -> None:
     assert "### Operational Excellence" in text
     assert "### Sustainability" in text
     assert "Tradeoff accepted" in text
-    assert "$380.00" in text
-    assert "$87.44" in text
+    assert "$242.75" in text
+    assert "$35.55" in text
 
 
 def test_technical_writeup_marks_unpriced_components() -> None:
-    cost = _cost().model_copy(update={"line_items": []})
+    cost = _cost()
+    cost.line_items[0].monthly_cost_usd = None
     text = render_technical_writeup(_reqs(), _arch(), cost)
     assert "unpriced" in text
 

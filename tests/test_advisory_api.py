@@ -13,7 +13,7 @@ def test_post_advisory_end_to_end(api_client) -> None:
     body = response.json()
     assert body["requirements"]["workload_type"] == "web_app"
     assert body["architecture"]["summary"]
-    assert body["cost_estimate"]["total_monthly_usd"] == pytest.approx(380.00)
+    assert body["cost_estimate"]["total_monthly_usd"] == pytest.approx(242.75)
     assert body["cost_estimate"]["confidence"] == "high"
     assert body["technical_writeup"]
     assert body["executive_summary"]

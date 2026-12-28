@@ -15,205 +15,254 @@ from app.schemas.pricing import ComponentCostLineItem, CostConfidence, CostEstim
 
 AWS_PRICING_REGION = "us-east-1"
 
-SERVICE_CODE_MAP: dict[str, str] = {
-    "Amazon EC2": "AmazonEC2",
-    "Amazon ECS": "AmazonECS",
-    "Amazon ECS Fargate": "AmazonECS",
-    "AWS Fargate": "AmazonECS",
-    "AWS Lambda": "AWSLambda",
-    "Amazon RDS": "AmazonRDS",
-    "Amazon Aurora": "AmazonRDS",
-    "Amazon Aurora PostgreSQL": "AmazonRDS",
-    "Amazon S3": "AmazonS3",
-    "Amazon DynamoDB": "AmazonDynamoDB",
-    "Amazon CloudFront": "AmazonCloudFront",
-    "Elastic Load Balancing": "AWSELB",
-    "Application Load Balancer": "AWSELB",
-    "Amazon API Gateway": "AmazonAPIGateway",
-    "Amazon SQS": "AmazonSQS",
-    "Amazon OpenSearch Service": "AmazonOpenSearchService",
-    "Amazon Kinesis Data Streams": "AmazonKinesis",
-    "Amazon SageMaker": "AmazonSageMaker",
-}
-
 
 @dataclass(frozen=True)
-class DimensionPlan:
-    """TERM_MATCH filters that select one OnDemand SKU for a costing dimension."""
+class Dimension:
+    """One costing dimension: what a unit is, and the filters that select its price."""
 
+    unit: str
     filters: dict[str, str]
 
 
-SERVICE_PRICING: dict[str, dict[str, DimensionPlan]] = {
-    "AmazonEC2": {
-        "instance_hours": DimensionPlan(
-            filters={
-                "instanceType": "m5.large",
-                "location": "US East (N. Virginia)",
-                "operatingSystem": "Linux",
-                "preInstalledSw": "NA",
-                "tenancy": "Shared",
-                "capacitystatus": "Used",
-            }
-        ),
-    },
-    "AmazonECS": {
-        "vcpu_hours": DimensionPlan(
-            filters={
-                "group": "AWS Fargate",
-                "groupDescription": "Compute (vCPU)",
-                "location": "US East (N. Virginia)",
-                "operatingSystem": "Linux",
-            }
-        ),
-        "gb_hours": DimensionPlan(
-            filters={
-                "group": "AWS Fargate",
-                "groupDescription": "Memory (GB)",
-                "location": "US East (N. Virginia)",
-                "operatingSystem": "Linux",
-            }
-        ),
-    },
-    "AWSLambda": {
-        "requests": DimensionPlan(
-            filters={"group": "AWS-Lambda-Requests", "location": "US East (N. Virginia)"}
-        ),
-        "gb_seconds": DimensionPlan(
-            filters={
-                "group": "AWS-Lambda-Duration",
-                "groupDescription": "Duration",
-                "location": "US East (N. Virginia)",
-            }
-        ),
-    },
-    "AmazonRDS": {
-        "instance_hours": DimensionPlan(
-            filters={
-                "instanceType": "db.r6g.large",
-                "databaseEngine": "Aurora PostgreSQL",
-                "deploymentOption": "Single-AZ",
-                "location": "US East (N. Virginia)",
-            }
-        ),
-        "storage_gb_months": DimensionPlan(
-            filters={
-                "group": "RDS-Storage",
-                "databaseEngine": "Aurora PostgreSQL",
-                "location": "US East (N. Virginia)",
-            }
-        ),
-    },
-    "AmazonS3": {
-        "gb_months": DimensionPlan(
-            filters={
-                "group": "S3-Storage",
-                "groupDescription": "General Purpose",
-                "location": "US East (N. Virginia)",
-            }
-        ),
-        "requests": DimensionPlan(
-            filters={
-                "group": "S3-API-Tier1",
-                "groupDescription": "PUT/COPY/POST/LIST",
-                "location": "US East (N. Virginia)",
-            }
-        ),
-    },
-    "AmazonDynamoDB": {
-        "gb_months": DimensionPlan(
-            filters={
-                "group": "DDB-BilledStorage",
-                "groupDescription": "Storage",
-                "location": "US East (N. Virginia)",
-            }
-        ),
-        "write_request_units": DimensionPlan(
-            filters={
-                "group": "DDB-WriteUnits",
-                "groupDescription": "On Demand Write Throughput",
-                "location": "US East (N. Virginia)",
-            }
-        ),
-        "read_request_units": DimensionPlan(
-            filters={
-                "group": "DDB-ReadUnits",
-                "groupDescription": "On Demand Read Throughput",
-                "location": "US East (N. Virginia)",
-            }
-        ),
-    },
-    "AmazonCloudFront": {
-        "gb_transferred": DimensionPlan(
-            filters={
-                "group": "CF-Requests-Transfer",
-                "groupDescription": "Data Transfer Out",
-                "location": "US East (N. Virginia)",
-            }
-        ),
-        "requests": DimensionPlan(
-            filters={
-                "group": "CF-Requests-Transfer",
-                "groupDescription": "HTTPS Requests",
-                "location": "US East (N. Virginia)",
-            }
-        ),
-    },
-    "AWSELB": {
-        "hours": DimensionPlan(
-            filters={
-                "group": "ELB:Balancer",
-                "groupDescription": "LoadBalancerUsage",
-                "location": "US East (N. Virginia)",
-            }
-        ),
-    },
-    "AmazonAPIGateway": {
-        "requests": DimensionPlan(
-            filters={
-                "group": "ApiGatewayRequest",
-                "groupDescription": "API Request",
-                "location": "US East (N. Virginia)",
-            }
-        ),
-    },
-    "AmazonSQS": {
-        "requests": DimensionPlan(
-            filters={
-                "group": "SQS-Requests",
-                "groupDescription": "Standard Queue",
-                "location": "US East (N. Virginia)",
-            }
-        ),
-    },
-    "AmazonOpenSearchService": {
-        "instance_hours": DimensionPlan(
-            filters={
-                "instanceType": "r6g.large.search",
-                "location": "US East (N. Virginia)",
-                "usageType": "ESInstance",
-            }
-        ),
-    },
-    "AmazonKinesis": {
-        "shard_hours": DimensionPlan(
-            filters={
-                "group": "Kinesis",
-                "groupDescription": "Shard Hour",
-                "location": "US East (N. Virginia)",
-            }
-        ),
-    },
-    "AmazonSageMaker": {
-        "instance_hours": DimensionPlan(
-            filters={
-                "instanceType": "ml.c5.large",
-                "location": "US East (N. Virginia)",
-                "usageType": "USE2-CPU-Hours:Inference",
-            }
-        ),
-    },
+@dataclass(frozen=True)
+class Service:
+    code: str
+    dimensions: dict[str, Dimension]
+
+
+def _d(unit: str, usagetype: str, **more: str) -> Dimension:
+    return Dimension(unit=unit, filters={"usagetype": usagetype, **more})
+
+
+_AURORA = {"databaseEngine": "Aurora PostgreSQL"}
+_POSTGRES = {"databaseEngine": "PostgreSQL"}
+_ALB = {"operation": "LoadBalancing:Application"}
+_NLB = {"operation": "LoadBalancing:Network"}
+
+# Usage types of us-east-1. Each must select exactly one price.
+SERVICES: dict[str, Service] = {
+    "Amazon EC2": Service(
+        "AmazonEC2",
+        {
+            "instance_hours": _d(
+                "hours of m5.large Linux, all instances added up",
+                "BoxUsage:m5.large",
+                operation="RunInstances",
+            )
+        },
+    ),
+    "Amazon ECS Fargate": Service(
+        "AmazonECS",
+        {
+            "vcpu_hours": _d("vCPU-hours, all tasks", "USE1-Fargate-vCPU-Hours:perCPU"),
+            "gb_hours": _d("GB-hours of memory, all tasks", "USE1-Fargate-GB-Hours"),
+        },
+    ),
+    "Amazon EKS": Service(
+        "AmazonEKS", {"cluster_hours": _d("cluster-hours", "USE1-AmazonEKS-Hours:perCluster")}
+    ),
+    "AWS Lambda": Service(
+        "AWSLambda",
+        {
+            "requests": _d("invocations", "Request"),
+            "gb_seconds": _d("GB-seconds", "Lambda-GB-Second"),
+        },
+    ),
+    "Amazon Aurora PostgreSQL": Service(
+        "AmazonRDS",
+        {
+            "instance_hours": _d(
+                "hours of db.r6g.large, writer and readers added up",
+                "InstanceUsage:db.r6g.large",
+                **_AURORA,
+            ),
+            "storage_gb_months": _d("GB-months", "Aurora:StorageUsage", **_AURORA),
+            "io_requests": _d("I/O requests", "Aurora:StorageIOUsage", **_AURORA),
+        },
+    ),
+    "Amazon RDS for PostgreSQL": Service(
+        "AmazonRDS",
+        {
+            "instance_hours": _d(
+                "hours of db.r6g.large in one AZ", "InstanceUsage:db.r6g.large", **_POSTGRES
+            ),
+            "multi_az_instance_hours": _d(
+                "hours of a db.r6g.large pair in two AZs",
+                "Multi-AZUsage:db.r6g.large",
+                **_POSTGRES,
+            ),
+            "storage_gb_months": _d("GB-months of gp3 in one AZ", "RDS:GP3-Storage", **_POSTGRES),
+            "multi_az_storage_gb_months": _d(
+                "GB-months of gp3 in two AZs", "RDS:Multi-AZ-GP3-Storage", **_POSTGRES
+            ),
+        },
+    ),
+    "Amazon ElastiCache": Service(
+        "AmazonElastiCache",
+        {
+            "node_hours": _d(
+                "hours of cache.r6g.large with Valkey, all nodes",
+                "NodeUsage:cache.r6g.large",
+                cacheEngine="Valkey",
+            )
+        },
+    ),
+    "Amazon S3": Service(
+        "AmazonS3",
+        {
+            "gb_months": _d("GB-months in S3 Standard", "TimedStorage-ByteHrs"),
+            "requests": _d("PUT, COPY, POST and LIST requests", "Requests-Tier1"),
+        },
+    ),
+    "Amazon DynamoDB": Service(
+        "AmazonDynamoDB",
+        {
+            "gb_months": _d("GB-months", "TimedStorage-ByteHrs"),
+            "write_request_units": _d(
+                "on-demand write units", "WriteRequestUnits", operation="PayPerRequestThroughput"
+            ),
+            "read_request_units": _d(
+                "on-demand read units", "ReadRequestUnits", operation="PayPerRequestThroughput"
+            ),
+        },
+    ),
+    "Amazon CloudFront": Service(
+        "AmazonCloudFront",
+        {
+            "gb_transferred": _d("GB sent to US viewers", "US-DataTransfer-Out-Bytes"),
+            "requests": _d("HTTPS requests", "US-Requests-Tier2-HTTPS"),
+        },
+    ),
+    "Application Load Balancer": Service(
+        "AWSELB",
+        {
+            "hours": _d("load balancer hours", "LoadBalancerUsage", **_ALB),
+            "lcu_hours": _d("LCU-hours", "LCUUsage", **_ALB),
+        },
+    ),
+    "Network Load Balancer": Service(
+        "AWSELB",
+        {
+            "hours": _d("load balancer hours", "LoadBalancerUsage", **_NLB),
+            "lcu_hours": _d("NLCU-hours", "LCUUsage", **_NLB),
+        },
+    ),
+    "NAT Gateway": Service(
+        "AmazonEC2",
+        {
+            "hours": _d("gateway hours, all gateways", "NatGateway-Hours", operation="NatGateway"),
+            "gb_processed": _d("GB processed", "NatGateway-Bytes", operation="NatGateway"),
+        },
+    ),
+    "Amazon API Gateway": Service(
+        "AmazonApiGateway",
+        {
+            "requests": _d("REST API calls", "USE1-ApiGatewayRequest"),
+            "http_api_requests": _d("HTTP API calls", "USE1-ApiGatewayHttpRequest"),
+        },
+    ),
+    "Amazon SQS": Service(
+        "AWSQueueService",
+        {
+            "requests": _d("standard queue requests", "Requests-RBP"),
+            "fifo_requests": _d("FIFO queue requests", "Requests-FIFO-RBP"),
+        },
+    ),
+    "Amazon SNS": Service("AmazonSNS", {"requests": _d("publish requests", "Requests-Tier1")}),
+    "Amazon EventBridge": Service(
+        "AWSEvents",
+        {"events": _d("events up to 64 KB", "USE1-Event-64K-Chunks", operation="PutEvents")},
+    ),
+    "AWS Step Functions": Service(
+        "AmazonStates", {"state_transitions": _d("transitions", "USE1-StateTransition")}
+    ),
+    "Amazon Kinesis Data Streams": Service(
+        "AmazonKinesis",
+        {
+            "shard_hours": _d("shard-hours", "Storage-ShardHour"),
+            "put_payload_units": _d("25 KB payload units", "PutRequestPayloadUnits"),
+        },
+    ),
+    "Amazon Data Firehose": Service(
+        "AmazonKinesisFirehose",
+        {"gb_ingested": _d("GB ingested", "USE1-BilledBytes", operation="PutRecordBatch")},
+    ),
+    "Amazon OpenSearch Service": Service(
+        "AmazonES",
+        {
+            "instance_hours": _d("hours of r6g.large.search, all nodes", "ESInstance:r6g.large"),
+            "storage_gb_months": _d("GB-months of gp3", "ES:GP3-Storage"),
+        },
+    ),
+    "AWS Glue": Service("AWSGlue", {"dpu_hours": _d("DPU-hours of ETL", "USE1-ETL-DPU-Hour")}),
+    "Amazon Athena": Service(
+        "AmazonAthena", {"tb_scanned": _d("TB scanned", "USE1-DataScannedInTB")}
+    ),
+    "Amazon SageMaker": Service(
+        "AmazonSageMaker",
+        {
+            "instance_hours": _d(
+                "hours of ml.c5.large for inference, all instances", "USE1-Host:ml.c5.large"
+            )
+        },
+    ),
+    "Amazon CloudWatch": Service(
+        "AmazonCloudWatch",
+        {
+            "logs_gb_ingested": _d("GB of logs", "DataProcessing-Bytes", operation="PutLogEvents"),
+            "alarms": _d("standard alarms", "CW:AlarmMonitorUsage"),
+            "custom_metrics": _d("custom metrics", "CW:MetricMonitorUsage"),
+        },
+    ),
+    "AWS Secrets Manager": Service(
+        "AWSSecretsManager", {"secrets": _d("secrets", "USE1-AWSSecretsManager-Secrets")}
+    ),
+    "AWS KMS": Service(
+        "awskms",
+        {
+            "keys": _d("customer managed keys", "us-east-1-KMS-Keys"),
+            "requests": _d("requests", "us-east-1-KMS-Requests"),
+        },
+    ),
 }
+
+ALIASES: dict[str, str] = {
+    "Amazon ECS": "Amazon ECS Fargate",
+    "Amazon ECS on AWS Fargate": "Amazon ECS Fargate",
+    "Amazon ECS with AWS Fargate": "Amazon ECS Fargate",
+    "AWS Fargate": "Amazon ECS Fargate",
+    "Amazon Aurora": "Amazon Aurora PostgreSQL",
+    "Amazon Aurora PostgreSQL-Compatible Edition": "Amazon Aurora PostgreSQL",
+    "Amazon RDS": "Amazon RDS for PostgreSQL",
+    "Amazon RDS PostgreSQL": "Amazon RDS for PostgreSQL",
+    "Elastic Load Balancing": "Application Load Balancer",
+    "Elastic Load Balancing (Application Load Balancer)": "Application Load Balancer",
+    "AWS Application Load Balancer": "Application Load Balancer",
+    "AWS NAT Gateway": "NAT Gateway",
+    "Amazon VPC NAT Gateway": "NAT Gateway",
+    "Amazon ElastiCache for Valkey": "Amazon ElastiCache",
+    "Amazon Kinesis Data Firehose": "Amazon Data Firehose",
+    "Amazon Simple Queue Service": "Amazon SQS",
+    "Amazon Simple Storage Service": "Amazon S3",
+    "AWS Key Management Service": "AWS KMS",
+}
+
+_BY_LOWER_NAME = {name.lower(): name for name in SERVICES} | {
+    alias.lower(): name for alias, name in ALIASES.items()
+}
+
+
+def canonical_service(name: str) -> str | None:
+    """The catalog name for a service, or None if it has no prices here."""
+    return _BY_LOWER_NAME.get(name.strip().lower())
+
+
+def describe_catalog() -> str:
+    """The services and dimensions that can be priced, one per line, for the prompt."""
+    return "\n".join(
+        f"- {name}: " + "; ".join(f"{key} ({d.unit})" for key, d in service.dimensions.items())
+        for name, service in SERVICES.items()
+    )
 
 
 class PricingClient(Protocol):
@@ -315,7 +364,7 @@ class PricingService:
         unpriced = [item.aws_service for item in line_items if item.monthly_cost_usd is None]
         priced_count = len(line_items) - len(unpriced)
         total = sum(item.monthly_cost_usd or 0.0 for item in line_items)
-        if priced_count == len(line_items):
+        if not unpriced and not any(item.warnings for item in line_items):
             confidence = CostConfidence.HIGH
         elif priced_count >= len(line_items) / 2:
             confidence = CostConfidence.MEDIUM
@@ -330,49 +379,32 @@ class PricingService:
         )
 
     def _estimate_component(self, component: ArchitectureComponent) -> ComponentCostLineItem:
-        service_code = SERVICE_CODE_MAP.get(component.aws_service)
-        if service_code is None:
-            return ComponentCostLineItem(
-                aws_service=component.aws_service,
-                monthly_cost_usd=None,
-                currency=None,
-                warnings=[f"no AWS Pricing service-code mapping for '{component.aws_service}'"],
-            )
-        plan = SERVICE_PRICING.get(service_code)
-        if not plan:
-            return ComponentCostLineItem(
-                aws_service=component.aws_service,
-                monthly_cost_usd=None,
-                currency=None,
-                warnings=[f"no pricing plan configured for service code {service_code}"],
-            )
+        name = canonical_service(component.aws_service)
         warnings: list[str] = []
         total = Decimal("0")
-        for dimension, quantity in component.pricing_dimensions.items():
-            dimension_plan = plan.get(dimension)
-            if dimension_plan is None:
-                warnings.append(
-                    f"dimension '{dimension}' of {component.aws_service} has no configured "
-                    "pricing plan"
-                )
-                continue
-            try:
-                unit_price = self.get_unit_price(service_code, dimension_plan.filters)
-            except PricingLookupError as exc:
-                warnings.append(f"pricing lookup failed for {component.aws_service}: {exc}")
-                continue
-            total += unit_price * Decimal(str(quantity))
-        if total == 0:
-            return ComponentCostLineItem(
-                aws_service=component.aws_service,
-                monthly_cost_usd=None,
-                currency=None,
-                warnings=warnings,
-            )
+        priced = False
+        if name is None:
+            warnings.append(f"no prices configured for '{component.aws_service}'")
+        else:
+            service = SERVICES[name]
+            if not component.pricing_dimensions:
+                warnings.append(f"no quantities given for {component.aws_service}")
+            for key, quantity in component.pricing_dimensions.items():
+                dimension = service.dimensions.get(key)
+                if dimension is None:
+                    warnings.append(f"dimension '{key}' of {component.aws_service} has no price")
+                    continue
+                try:
+                    unit_price = self.get_unit_price(service.code, dimension.filters)
+                except PricingLookupError as exc:
+                    warnings.append(f"pricing lookup failed for {component.aws_service}: {exc}")
+                    continue
+                priced = True
+                total += unit_price * Decimal(str(quantity))
         return ComponentCostLineItem(
             aws_service=component.aws_service,
-            monthly_cost_usd=float(round(total, 2)),
-            currency="USD",
+            monthly_cost_usd=float(round(total, 2)) if priced else None,
+            currency="USD" if priced else None,
             warnings=warnings,
         )
 
@@ -401,10 +433,16 @@ class PricingService:
             raise PricingLookupError(
                 f"AWS Pricing returned no OnDemand USD prices for {service_code}"
             )
+        if len(set(prices)) > 1:
+            raise PricingLookupError(
+                f"AWS Pricing returned {len(set(prices))} different prices for {service_code}: "
+                f"{filters}"
+            )
         return prices[0]
 
     @staticmethod
     def _parse_usd_prices(response: dict[str, Any]) -> list[Decimal]:
+        """One price per product: the first tier that is not free, without volume discounts."""
         prices: list[Decimal] = []
         for raw in response.get("PriceList") or []:
             try:
@@ -413,11 +451,16 @@ class PricingService:
                 continue
             on_demand = (product.get("terms") or {}).get("OnDemand") or {}
             for sku_terms in on_demand.values():
+                tiers: list[tuple[float, Decimal]] = []
                 for dimension in (sku_terms.get("priceDimensions") or {}).values():
                     usd = (dimension.get("pricePerUnit") or {}).get("USD")
-                    if usd is not None:
-                        try:
-                            prices.append(Decimal(usd))
-                        except InvalidOperation:
-                            continue
+                    if usd is None:
+                        continue
+                    try:
+                        tiers.append((float(dimension.get("beginRange") or 0), Decimal(usd)))
+                    except (InvalidOperation, ValueError):
+                        continue
+                paid = [price for _, price in sorted(tiers) if price > 0]
+                if paid:
+                    prices.append(paid[0])
         return prices

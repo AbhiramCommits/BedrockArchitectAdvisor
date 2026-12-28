@@ -41,7 +41,7 @@ def _arch() -> ProposedArchitecture:
 
 
 def test_over_budget_returns_over_with_cost_pillar_suggestions() -> None:
-    status, suggestions = assess_budget(_reqs(10.0), _cost(380.0), _arch())
+    status, suggestions = assess_budget(_reqs(10.0), _cost(242.75), _arch())
     assert status == "over"
     pillar = _arch().wellarchitected[Pillar.COST_OPTIMIZATION]
     assert suggestions == [
@@ -52,18 +52,18 @@ def test_over_budget_returns_over_with_cost_pillar_suggestions() -> None:
 
 
 def test_under_budget_returns_under_with_no_suggestions() -> None:
-    status, suggestions = assess_budget(_reqs(1000.0), _cost(380.0), _arch())
+    status, suggestions = assess_budget(_reqs(1000.0), _cost(242.75), _arch())
     assert status == "under"
     assert suggestions == []
 
 
 def test_exactly_at_budget_counts_as_under() -> None:
-    status, _ = assess_budget(_reqs(380.0), _cost(380.0), _arch())
+    status, _ = assess_budget(_reqs(242.75), _cost(242.75), _arch())
     assert status == "under"
 
 
 def test_missing_budget_returns_none() -> None:
-    assert assess_budget(_reqs(None), _cost(380.0), _arch()) == (None, [])
+    assert assess_budget(_reqs(None), _cost(242.75), _arch()) == (None, [])
 
 
 def test_missing_total_returns_none() -> None:

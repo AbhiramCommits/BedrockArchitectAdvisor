@@ -1,0 +1,1 @@
+We sell concert tickets. Most of the day there are 50 requests per second, but when a big show goes on sale we see 20,000 per second for ten minutes. We must never sell the same seat twice. Card payments go through Stripe, so we do not store card numbers.

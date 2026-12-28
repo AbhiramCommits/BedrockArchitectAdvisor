@@ -1,3 +1,4 @@
+import copy
 import json
 from decimal import Decimal
 
@@ -11,13 +12,15 @@ from app.schemas.architecture import ProposedArchitecture
 from app.schemas.pricing import CostConfidence
 from app.services.fake_bedrock import CANNED_ARCHITECTURE
 from app.services.pricing import (
+    ALIASES,
+    SERVICES,
     InMemoryPriceCacheStore,
     PricingService,
     SqlAlchemyPriceCacheStore,
 )
 from evals.offline_clients import StubPricingClient
 
-ECS_FILTERS = {"group": "AWS Fargate", "location": "US East (N. Virginia)"}
+ECS_FILTERS = SERVICES["Amazon ECS Fargate"].dimensions["vcpu_hours"].filters
 
 
 def _arch() -> ProposedArchitecture:
@@ -52,9 +55,9 @@ def test_estimate_monthly_cost_prices_all_components(pricing_service) -> None:
     aurora = next(
         item for item in cost.line_items if item.aws_service == "Amazon Aurora PostgreSQL"
     )
-    assert ecs.monthly_cost_usd == pytest.approx(87.44)
-    assert aurora.monthly_cost_usd == pytest.approx(292.56)
-    assert cost.total_monthly_usd == pytest.approx(380.00)
+    assert ecs.monthly_cost_usd == pytest.approx(35.55)
+    assert aurora.monthly_cost_usd == pytest.approx(207.20)
+    assert cost.total_monthly_usd == pytest.approx(242.75)
     assert cost.currency == "USD"
     assert cost.confidence is CostConfidence.HIGH
     assert cost.unpriced_components == []
@@ -76,10 +79,10 @@ def test_unmapped_service_is_unpriced_with_warning(pricing_service) -> None:
     cost = pricing_service.estimate_monthly_cost(arch)
     item = next(i for i in cost.line_items if i.aws_service == "Some Custom SaaS")
     assert item.monthly_cost_usd is None
-    assert any("no AWS Pricing service-code mapping" in w for w in item.warnings)
+    assert any("no prices configured" in w for w in item.warnings)
     assert "Some Custom SaaS" in cost.unpriced_components
     assert cost.confidence is CostConfidence.MEDIUM
-    assert cost.total_monthly_usd == pytest.approx(380.00)
+    assert cost.total_monthly_usd == pytest.approx(242.75)
 
 
 def test_unknown_dimension_warns_but_keeps_priced_dimensions(pricing_service) -> None:
@@ -100,13 +103,33 @@ def test_unknown_dimension_warns_but_keeps_priced_dimensions(pricing_service) ->
     assert any("widget_hours" in w for w in item.warnings)
 
 
-def test_parse_usd_prices_against_fixture(pricing_responses) -> None:
-    response = {
-        "FormatVersion": "aws_v1",
-        "PriceList": [json.dumps(p) for p in pricing_responses["AmazonRDS"]],
-    }
-    prices = PricingService._parse_usd_prices(response)
-    assert prices == [Decimal("0.3180000000")]
+@pytest.mark.parametrize(
+    ("name", "key"), [(name, key) for name, s in SERVICES.items() for key in s.dimensions]
+)
+def test_every_dimension_selects_one_real_price(pricing_service, name, key) -> None:
+    service = SERVICES[name]
+    assert pricing_service.get_unit_price(service.code, service.dimensions[key].filters) > 0
+
+
+def test_aliases_point_to_catalog_names() -> None:
+    assert set(ALIASES.values()) <= set(SERVICES)
+
+
+def test_free_tier_is_skipped(pricing_service) -> None:
+    storage = SERVICES["Amazon DynamoDB"].dimensions["gb_months"].filters
+    assert pricing_service.get_unit_price("AmazonDynamoDB", storage) == Decimal("0.25")
+
+
+def test_filters_that_match_several_prices_are_refused(pricing_service) -> None:
+    with pytest.raises(PricingLookupError, match="different prices"):
+        pricing_service.get_unit_price("AmazonRDS", {"usagetype": "InstanceUsage:db.r6g.large"})
+
+
+def test_partly_priced_component_lowers_the_confidence(pricing_service) -> None:
+    payload = copy.deepcopy(CANNED_ARCHITECTURE)
+    payload["components"][0]["pricing_dimensions"]["widget_hours"] = 1.0
+    cost = pricing_service.estimate_monthly_cost(ProposedArchitecture.model_validate(payload))
+    assert cost.confidence is CostConfidence.MEDIUM
 
 
 def test_parse_usd_prices_ignores_malformed_entries() -> None:
