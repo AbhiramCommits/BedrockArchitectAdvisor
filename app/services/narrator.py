@@ -27,7 +27,8 @@ EXECUTIVE_SUMMARY_SYSTEM_PROMPT = (
     "bullet points. Write flowing prose in two or three short paragraphs."
 )
 
-EXECUTIVE_SUMMARY_MAX_TOKENS = 500
+# Thinking counts towards the limit, so this is far more than the summary itself needs.
+EXECUTIVE_SUMMARY_MAX_TOKENS = 8_000
 EXECUTIVE_SUMMARY_WORD_LIMIT = 200
 
 
@@ -151,7 +152,7 @@ def render_executive_summary(
     result = client.converse(
         messages=[{"role": "user", "content": [{"text": json.dumps(payload)}]}],
         system=[{"text": EXECUTIVE_SUMMARY_SYSTEM_PROMPT}],
-        inference_config={"maxTokens": EXECUTIVE_SUMMARY_MAX_TOKENS, "temperature": 0.3},
+        inference_config={"maxTokens": EXECUTIVE_SUMMARY_MAX_TOKENS},
     )
     text = extract_text(result.response)
     if not text:

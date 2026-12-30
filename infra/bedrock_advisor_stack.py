@@ -15,7 +15,7 @@ from aws_cdk import aws_rds as rds
 from aws_cdk import aws_secretsmanager as secretsmanager
 from constructs import Construct
 
-MODEL_ID = "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+MODEL_ID = "us.anthropic.claude-sonnet-5-5"
 CONTAINER_NAME = "bedrock-advisor"
 
 _DB_URL_BUILDER_CODE = """
@@ -144,9 +144,11 @@ class BedrockAdvisorStack(cdk.Stack):
         )
         task_role.add_to_policy(
             iam.PolicyStatement(
-                actions=["bedrock:InvokeModel", "bedrock:Converse"],
+                actions=["bedrock:InvokeModel"],
                 resources=[
-                    f"arn:aws:bedrock:{self.region}:{self.account}:inference-profile/{MODEL_ID}"
+                    f"arn:aws:bedrock:{self.region}:{self.account}:inference-profile/{MODEL_ID}",
+                    # The profile can send a request to several US regions.
+                    f"arn:aws:bedrock:*::foundation-model/{MODEL_ID.removeprefix('us.')}",
                 ],
             )
         )

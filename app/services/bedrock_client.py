@@ -187,7 +187,11 @@ class BedrockConverseClient:
 
 
 def build_tool_config(model_cls: type[BaseModel], *, description: str) -> dict[str, Any]:
-    """Build a toolConfig forcing the model to call the tool for this Pydantic model."""
+    """Build a toolConfig that offers one tool, shaped like this Pydantic model.
+
+    Claude Sonnet 5.5 rejects a forced tool choice, so the system prompt asks for the call and
+    extract_tool_use_input fails when the model answers in prose instead.
+    """
     tool_name = model_cls.__name__
     return {
         "tools": [
@@ -199,7 +203,7 @@ def build_tool_config(model_cls: type[BaseModel], *, description: str) -> dict[s
                 }
             }
         ],
-        "toolChoice": {"tool": {"name": tool_name}},
+        "toolChoice": {"auto": {}},
     }
 
 

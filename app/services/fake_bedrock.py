@@ -168,7 +168,7 @@ class FakeBedrockConverseClient:
                 "stopReason": "end_turn",
             }
         else:
-            tool_name = tool_config["toolChoice"]["tool"]["name"]
+            tool_name = tool_config["tools"][0]["toolSpec"]["name"]
             canned = self._canned_inputs.get(tool_name)
             if canned is None:
                 response = {

@@ -51,7 +51,7 @@ def test_task_role_only_has_minimum_permissions(template) -> None:
                 allowed_actions.add(actions)
             else:
                 allowed_actions.update(actions)
-    assert {"bedrock:InvokeModel", "bedrock:Converse", "pricing:GetProducts"} <= allowed_actions
+    assert {"bedrock:InvokeModel", "pricing:GetProducts"} <= allowed_actions
     assert "secretsmanager:GetSecretValue" in allowed_actions
     assert not any(action.startswith("s3:") for action in allowed_actions)
     assert not any(action.startswith("dynamodb:") for action in allowed_actions)

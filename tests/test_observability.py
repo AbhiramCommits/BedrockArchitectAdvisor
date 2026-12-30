@@ -44,10 +44,10 @@ def test_metrics_registry_renders_prometheus_format() -> None:
 
 
 def test_estimate_bedrock_cost_uses_model_price_table() -> None:
-    model = "us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+    model = "us.anthropic.claude-sonnet-5-5"
     assert estimate_bedrock_cost(model, 0, 0) == 0.0
-    assert estimate_bedrock_cost(model, 1_000_000, 1_000_000) == pytest.approx(18.0)
-    assert estimate_bedrock_cost(model, 288, 144) == pytest.approx(0.003024)
+    assert estimate_bedrock_cost(model, 1_000_000, 1_000_000) == pytest.approx(13.2)
+    assert estimate_bedrock_cost(model, 288, 144) == pytest.approx(0.002218)
 
 
 def test_estimate_bedrock_cost_falls_back_for_unknown_model() -> None:

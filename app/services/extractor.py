@@ -23,6 +23,9 @@ EXTRACTION_SYSTEM_PROMPT = (
     "or budget figures silently. You must respond by calling the WorkloadRequirements tool."
 )
 
+# Without a limit, Bedrock reserves the model's maximum from the tokens-per-minute quota.
+EXTRACTION_MAX_TOKENS = 8_000
+
 
 def extract_requirements(
     description: str, *, client: ConverseClient | None = None
@@ -34,6 +37,7 @@ def extract_requirements(
         messages=[{"role": "user", "content": [{"text": description}]}],
         system=[{"text": EXTRACTION_SYSTEM_PROMPT}],
         tool_config=tool_config,
+        inference_config={"maxTokens": EXTRACTION_MAX_TOKENS},
     )
     try:
         raw_input = extract_tool_use_input(result.response)

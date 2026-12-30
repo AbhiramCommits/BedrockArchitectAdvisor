@@ -31,7 +31,7 @@ graph LR
     Pricing -.->|TTL cache| PG
 ```
 
-Every Bedrock call is tool-forced into a Pydantic schema (`toolConfig.toolChoice`), so
+The first two Bedrock calls answer through a tool with a Pydantic schema, so their
 outputs are validated, not regex-parsed. Throttling retries with exponential backoff,
 latency and token usage are metered per run, and all pricing lookups are cached in
 Postgres with a TTL. With `USE_FAKE_BEDROCK=true` the whole pipeline runs offline with a
@@ -238,8 +238,11 @@ AWS credentials this minimum policy:
   "Statement": [
     {
       "Effect": "Allow",
-      "Action": ["bedrock:InvokeModel", "bedrock:Converse"],
-      "Resource": "arn:aws:bedrock:us-east-1:123456789012:inference-profile/us.anthropic.claude-sonnet-4-5-20250929-v1:0"
+      "Action": "bedrock:InvokeModel",
+      "Resource": [
+        "arn:aws:bedrock:us-east-1:123456789012:inference-profile/us.anthropic.claude-sonnet-5-5",
+        "arn:aws:bedrock:*::foundation-model/anthropic.claude-sonnet-5-5"
+      ]
     },
     {
       "Effect": "Allow",

@@ -35,8 +35,8 @@ ARCHITECTURE_SYSTEM_PROMPT = (
     + describe_catalog()
 )
 
-# A full proposal takes 3,000 to 5,000 tokens; without a limit the service default can cut it.
-ARCHITECTURE_MAX_TOKENS = 12_000
+# A full proposal takes 3,000 to 5,000 tokens, and thinking counts towards the limit too.
+ARCHITECTURE_MAX_TOKENS = 32_000
 
 
 def propose_architecture(

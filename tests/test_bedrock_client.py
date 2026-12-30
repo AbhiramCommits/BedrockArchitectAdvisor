@@ -63,9 +63,9 @@ def test_non_throttling_errors_propagate_immediately(monkeypatch) -> None:
     assert calls["count"] == 1
 
 
-def test_build_tool_config_forces_tool_with_model_schema() -> None:
+def test_build_tool_config_offers_tool_with_model_schema() -> None:
     config = build_tool_config(WorkloadRequirements, description="extract requirements")
-    assert config["toolChoice"] == {"tool": {"name": "WorkloadRequirements"}}
+    assert config["toolChoice"] == {"auto": {}}
     tool_spec = config["tools"][0]["toolSpec"]
     assert tool_spec["name"] == "WorkloadRequirements"
     schema = tool_spec["inputSchema"]["json"]
