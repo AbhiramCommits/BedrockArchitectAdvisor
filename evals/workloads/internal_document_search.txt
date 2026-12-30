@@ -1,0 +1,1 @@
+Our 900 lawyers need to search 6 million PDF contracts by content. New contracts arrive at about 5,000 a day. Search results should come back in under a second. Some matters are restricted to named people. It is internal only and may be offline on weekends.

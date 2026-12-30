@@ -1,7 +1,8 @@
 """Estimated Bedrock spend per run, from the Converse usage block."""
 
 MODEL_PRICING_USD_PER_MILLION_TOKENS: dict[str, tuple[float, float]] = {
-    "us.anthropic.claude-sonnet-4-5-20250929-v1:0": (3.0, 15.0),
+    # Global price of $2 and $10, plus 10% because "us." keeps requests in the US.
+    "us.anthropic.claude-sonnet-5-5": (2.2, 11.0),
 }
 
 DEFAULT_PRICING_USD_PER_MILLION_TOKENS = (3.0, 15.0)

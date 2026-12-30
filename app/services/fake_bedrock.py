@@ -105,7 +105,7 @@ DEFAULT_CANNED_EXECUTIVE_SUMMARY = (
     "This engagement delivers a resilient customer portal that stays available during "
     "traffic spikes while keeping internal data protected. The design removes most "
     "infrastructure chores from your team, so engineers can focus on product features "
-    "instead of servers. The estimated monthly cost is $380.00, covering compute, "
+    "instead of servers. The estimated monthly cost is $242.75, covering compute, "
     "storage, and network capacity. The biggest risk is that costs could grow with "
     "traffic if scaling policies are not reviewed regularly, so we recommend a monthly "
     "cost review to keep spending predictable."
@@ -168,7 +168,7 @@ class FakeBedrockConverseClient:
                 "stopReason": "end_turn",
             }
         else:
-            tool_name = tool_config["toolChoice"]["tool"]["name"]
+            tool_name = tool_config["tools"][0]["toolSpec"]["name"]
             canned = self._canned_inputs.get(tool_name)
             if canned is None:
                 response = {

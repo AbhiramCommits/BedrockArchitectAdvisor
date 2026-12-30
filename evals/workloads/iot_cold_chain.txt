@@ -1,0 +1,1 @@
+We track 8,000 refrigerated trucks. Each sends a 1 KB temperature reading every 30 seconds. We need an alert within one minute when a truck gets too warm, and we keep readings for two years for auditors. Nothing personal is stored.

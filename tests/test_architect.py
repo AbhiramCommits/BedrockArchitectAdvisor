@@ -5,7 +5,7 @@ import pytest
 from app.errors import ArchitectureError
 from app.schemas.architecture import Pillar, ProposedArchitecture
 from app.schemas.requirements import WorkloadRequirements
-from app.services.architect import propose_architecture
+from app.services.architect import ARCHITECTURE_MAX_TOKENS, propose_architecture
 from app.services.fake_bedrock import CANNED_ARCHITECTURE, FakeBedrockConverseClient
 
 
@@ -54,3 +54,21 @@ def test_propose_architecture_raises_typed_error_when_tool_refused() -> None:
     fake = FakeBedrockConverseClient(canned_inputs={"ProposedArchitecture": None})
     with pytest.raises(ArchitectureError):
         propose_architecture(_reqs(), client=fake)
+
+
+def test_prompt_lists_the_services_that_can_be_priced() -> None:
+    fake = FakeBedrockConverseClient()
+    propose_architecture(_reqs(), client=fake)
+    assert "- NAT Gateway: hours" in fake.calls[0]["system"][0]["text"]
+    assert fake.calls[0]["inference_config"] == {"maxTokens": ARCHITECTURE_MAX_TOKENS}
+
+
+def test_cut_off_proposal_is_reported_as_such() -> None:
+    class CutOff(FakeBedrockConverseClient):
+        def converse(self, **kwargs):
+            result = super().converse(**kwargs)
+            result.response["stopReason"] = "max_tokens"
+            return result
+
+    with pytest.raises(ArchitectureError, match="cut off"):
+        propose_architecture(_reqs(), client=CutOff())

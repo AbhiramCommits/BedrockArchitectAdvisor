@@ -1,0 +1,1 @@
+We sell video courses to 60,000 students, mostly in the US. They stream about 45 TB a month. Teachers upload new videos every week, and they need to be converted to several resolutions. Students log in and we store their progress.

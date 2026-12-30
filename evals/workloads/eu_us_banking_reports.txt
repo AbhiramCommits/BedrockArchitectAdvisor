@@ -1,0 +1,1 @@
+Our bank's finance teams in Frankfurt and New York build regulatory reports from 12 TB of transactions. About 80 analysts run queries during office hours. EU customer data must stay in the EU. Auditors want to see who ran which query. If one region fails, reports can wait until the next day.
